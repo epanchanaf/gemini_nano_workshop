@@ -2,155 +2,574 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Codelab práctico de Gemini Nano y ML Kit GenAI en Android.">
-  <title>Gemini Nano con ML Kit | Codelab</title>
-  <style>
-    :root{--blue:#1a73e8;--ink:#202124;--muted:#5f6368;--line:#dadce0;--bg:#f8f9fa;--card:#fff;--tip:#e6f4ea;--warn:#fef7e0}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,sans-serif}a{color:#185abc}.top{height:64px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;padding:0 max(20px,calc((100vw - 1440px)/2));background:#fff;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:20px;text-decoration:none;white-space:nowrap}.logo{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 6px;background:linear-gradient(135deg,#4285f4,#7baaf7);color:white;font-weight:bold}.title{flex:1;overflow:hidden;color:var(--muted);font-size:14px;text-overflow:ellipsis;white-space:nowrap}.repo{border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-size:14px;font-weight:bold;text-decoration:none;white-space:nowrap}.progress-shell{position:fixed;top:63px;right:0;left:0;z-index:6;height:3px}.progress{width:0;height:3px;background:var(--blue);transition:width .25s}.layout{display:grid;grid-template-columns:260px minmax(0,760px);gap:42px;max-width:1120px;margin:auto;padding:35px 24px 80px}.toc{position:sticky;top:95px;align-self:start;max-height:calc(100vh - 120px);overflow:auto}.toc-meta{margin:0 0 16px;color:var(--muted);font-size:13px}.toc ol{margin:0;padding:0;list-style:none;border-left:1px solid var(--line)}.toc a{display:block;position:relative;padding:8px 8px 8px 16px;color:var(--muted);font-size:14px;line-height:1.25;text-decoration:none}.toc a:before{position:absolute;top:0;bottom:0;left:-1px;width:2px;background:transparent;content:""}.toc a:hover,.toc a.active{color:#185abc;font-weight:bold}.toc a.active:before{background:var(--blue)}.toc-footer{margin:22px 0 0 16px;color:var(--muted);font-size:12px}.course{overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px #0002}.hero{padding:44px 50px 38px;background:linear-gradient(140deg,#edf4ff,#fff 65%);border-bottom:1px solid var(--line)}.eyebrow{margin-bottom:12px;color:#185abc;font-size:13px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}h1{margin:0;font-size:38px;line-height:1.17;letter-spacing:-.4px}.lede{max-width:660px;margin:18px 0;color:#3c4043;font-size:19px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.chip{border:1px solid #d2e3fc;border-radius:20px;background:#fff;color:#185abc;font-size:13px;padding:4px 10px}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px;padding-top:28px;border-top:1px solid #d2e3fc}.intro-grid h2{font-size:19px}.intro-grid ul{padding-left:20px}.start{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}.button{display:inline-block;border:0;border-radius:4px;background:var(--blue);box-shadow:0 1px 2px #0004;color:#fff;cursor:pointer;font-weight:bold;padding:10px 17px;text-decoration:none}.duration{color:var(--muted);font-size:14px}.step{padding:40px 50px;border-bottom:1px solid var(--line)}.heading{display:flex;gap:14px;align-items:baseline;margin-bottom:20px}.number{color:#185abc;font-size:14px;font-weight:bold}h2{margin:0;font-size:27px;line-height:1.25}h3{margin:26px 0 9px;font-size:19px}p{margin:0 0 17px}ul,ol{margin:0 0 20px;padding-left:24px}li{margin:6px 0}code{border-radius:3px;background:#f1f3f4;font:.9em ui-monospace,SFMono-Regular,Consolas,monospace;padding:1px 4px}pre{overflow:auto;margin:22px 0;border-radius:6px;background:#202124;color:#e8eaed;padding:18px;line-height:1.5}pre code{background:none;color:inherit;padding:0}.callout{display:flex;gap:12px;margin:25px 0;border-radius:4px;padding:15px 17px}.callout b{display:block}.callout p{margin:0}.tip{border-left:4px solid #34a853;background:var(--tip)}.warning{border-left:4px solid #f9ab00;background:var(--warn)}table{display:block;overflow:auto;width:100%;margin:22px 0;border-collapse:collapse}th,td{min-width:130px;border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#f1f3f4;font-size:14px}.check{display:flex;align-items:center;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.check input{width:18px;height:18px;accent-color:var(--blue)}.nav{display:flex;justify-content:space-between;gap:14px;margin-top:33px}.back,.next{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;background:#fff;color:#185abc;font-weight:bold;padding:9px 13px;text-decoration:none}.next{margin-left:auto;border-color:var(--blue);background:var(--blue);color:#fff}.final{background:#f8fbff}.license{color:var(--muted);font-size:12px}@media(max-width:850px){.title{display:none}.layout{display:block;padding:20px 12px 54px}.toc{position:relative;top:auto;max-height:none;margin-bottom:18px}.toc ol{display:grid;grid-template-columns:repeat(2,1fr);border:0}.toc a{border:1px solid var(--line);margin:-1px 0 0 -1px;padding:9px}.toc a:before,.toc-footer{display:none}.hero,.step{padding:30px 25px}h1{font-size:31px}.intro-grid{grid-template-columns:1fr}}@media(max-width:480px){.top{height:58px;padding:0 14px}.brand{font-size:17px}.repo{font-size:12px;padding:6px 8px}.progress-shell{top:57px}.toc ol{grid-template-columns:1fr}.hero,.step{padding:26px 19px}h1{font-size:28px}h2{font-size:23px}.lede{font-size:17px}}
-  </style>
-  <style>
-    /* Lección paginada: una sola unidad de contenido visible por vez. */
-    .layout{grid-template-columns:280px minmax(0,1fr);gap:52px;max-width:1440px;padding-right:40px;padding-left:40px}.course{min-width:0;max-width:1100px}.hero,.step{padding-right:clamp(32px,5vw,72px);padding-left:clamp(32px,5vw,72px)}section[data-step]{display:none}section[data-step].visible{display:block}.course{min-height:calc(100vh - 150px)}
-    @media (min-width:1500px){.layout{max-width:1600px}.course{max-width:1220px}.hero,.step{padding-right:84px;padding-left:84px}}
-    @media (max-width:850px){.layout{padding-right:12px;padding-left:12px}.course{max-width:none}.hero,.step{padding-right:25px;padding-left:25px}}
-  </style>
+  <meta name="description" content="Codelab práctico de Gemini Nano y ML Kit GenAI en Android. Diez ejercicios para la versión 1.1.">
+  <title>Gemini Nano con ML Kit · 1.1 | Codelab</title>
+  <link rel="stylesheet" href="guide.css?v=1.1">
 </head>
 <body>
-  <header class="top"><a class="brand" href="#intro"><span class="logo">✦</span>Nano Codelabs</a><span class="title">Gemini Nano con ML Kit: IA generativa en el dispositivo</span><a class="repo" href="https://github.com/epanchanaf/gemini_nano_workshop">Ver código ↗</a></header>
+  <header class="top"><a class="brand" href="#intro"><span class="logo">✦</span>Nano Codelabs</a><span class="title">Gemini Nano con ML Kit · Versión 1.1</span><a class="repo" href="https://github.com/epanchanaf/gemini_nano_workshop">Ver código ↗</a></header>
   <div class="progress-shell" aria-hidden="true"><div class="progress" id="progress"></div></div>
   <div class="layout">
-    <aside class="toc"><p class="toc-meta">◷ 1 h 50 min · Nivel intermedio</p><ol>
-      <li><a class="active" href="#intro">1. Introducción</a></li><li><a href="#setup">2. Configura el proyecto</a></li><li><a href="#architecture">3. Entiende la arquitectura</a></li><li><a href="#clients">4. Añade ML Kit GenAI</a></li><li><a href="#availability">5. Gestiona el modelo</a></li><li><a href="#summary">6. Crea el resumen</a></li><li><a href="#chat">7. Implementa el chat</a></li><li><a href="#features">8. Añade más capacidades</a></li><li><a href="#test">9. Prueba la app</a></li><li><a href="#finish">10. ¡Felicitaciones!</a></li>
-    </ol><p class="toc-footer">© 2026 Edgardo Panchana<br><a href="https://github.com/epanchanaf/gemini_nano_workshop">Repositorio del taller</a></p></aside>
+    <aside class="toc" aria-label="Índice del taller">
+      <p class="toc-meta">Versión 1.1 · 5 h 30 min</p>
+      <ol></ol>
+      <label class="mobile-index">Ir al paso <select aria-label="Ir al paso"></select></label>
+      <p class="toc-footer">© 2026 Edgardo Panchana<br><a href="https://github.com/epanchanaf/gemini_nano_workshop">Repositorio del taller</a></p>
+    </aside>
     <main class="course">
-      <section class="hero" id="intro" data-step="1"><div class="eyebrow">Android · IA en el dispositivo</div><h1>Crea una app con Gemini Nano y ML Kit</h1><p class="lede">Integra tareas generativas y dictado local en una app Android con Kotlin, Jetpack Compose, Hilt y las APIs GenAI de ML Kit.</p><div class="chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">MVVM</span><span class="chip">MAD</span><span class="chip">ML Kit GenAI</span><span class="chip">Gemini Nano</span></div><div class="intro-grid"><div><h2>Qué aprenderás</h2><ul><li>Configurar ML Kit GenAI y sus clientes.</li><li>Entender MVVM, flujo unidireccional de datos y las capas del proyecto.</li><li>Gestionar disponibilidad y descarga.</li><li>Mostrar respuestas parciales en Compose.</li><li>Enviar imagen y texto al chat y transcribir voz.</li></ul></div><div><h2>Qué necesitas</h2><ul><li>Android Studio y JDK 17.</li><li>Teléfono Android 14+ compatible con AI Core.</li><li>Conectividad para la primera descarga y permiso de micrófono para dictado.</li><li>Conocimientos básicos de Compose y corrutinas.</li></ul></div></div><div class="start"><a class="button" href="#setup">Comenzar</a><span class="duration">Duración estimada: 1 hora y 50 minutos</span></div></section>
-      <section class="step" id="setup" data-step="2"><div class="heading"><span class="number">2.</span><h2>Configura el proyecto</h2></div><p>Abre el repositorio en Android Studio, espera la sincronización y elige un teléfono compatible. El módulo ejecutable es <code>app</code>.</p><pre><code>android {
-    namespace = "com.sdkecuador.gemininano"
-    compileSdk { version = release(37) { minorApiLevel = 1 } }
-    defaultConfig { minSdk = 34; targetSdk = 36 }
-}</code></pre><p>Genera un APK de depuración desde la raíz:</p><pre><code>./gradlew assembleDebug</code></pre><div class="callout warning"><div><b>Importante</b><p>El proyecto compila aunque AI Core no esté disponible. La app debe comprobar la disponibilidad antes de inferir.</p></div></div><label class="check"><input type="checkbox" data-complete="2"> El proyecto sincroniza y reconoce el dispositivo.</label><div class="nav"><a class="back" href="#intro">← Introducción</a><a class="next" href="#architecture">Siguiente: arquitectura →</a></div></section>
-      <section class="step" id="architecture" data-step="3"><div class="heading"><span class="number">3.</span><h2>Entiende la arquitectura</h2></div><p>La app sigue <b>MVVM</b> (<i>Model-View-ViewModel</i>) y flujo unidireccional de datos. Compose dibuja la interfaz a partir de un estado inmutable; el <code>ViewModel</code> transforma acciones en cambios de estado y el repositorio habla con ML Kit o el sistema. No hay capa <i>domain</i> ni casos de uso separados: para esta demo, la lógica de cada capacidad permanece acotada en su repositorio.</p><div class="callout tip"><div><b>MAD: Modern Android Development</b><p>El proyecto aplica prácticas de MAD: Kotlin, Jetpack Compose, ViewModel, Hilt, Navigation Compose, Coroutines y Flow. No es una dependencia llamada “MAD Skills”; es el conjunto de herramientas y patrones modernos de Android que organiza este taller.</p></div></div><pre><code>Evento de usuario&#10;  Compose Screen ──► ViewModel ──► Repository ──► ML Kit / Android&#10;       ▲                  │               │&#10;       └── renderiza ◄── StateFlow ◄── Flow&lt;AiOperationState&lt;T&gt;&gt;&#10;&#10;Estado baja a la UI · eventos suben al ViewModel</code></pre><h3>Capas y tipos de archivo</h3><table><thead><tr><th>Capa</th><th>Archivo o patrón</th><th>Tipo</th><th>Responsabilidad</th></tr></thead><tbody><tr><td>Arranque</td><td><code>MainActivity.kt</code></td><td>Activity / composition root</td><td>Inicia Compose, recoge el tema y aloja la navegación.</td></tr><tr><td>Arranque</td><td><code>MyApplication.kt</code></td><td>Application</td><td>Activa Hilt con <code>@HiltAndroidApp</code>.</td></tr><tr><td>Presentación</td><td><code>ui/nav/AppNavigation.kt</code> y <code>Feature.kt</code></td><td>Composables / clase sellada</td><td>Declaran rutas y conectan cada destino con su pantalla.</td></tr><tr><td>Presentación</td><td><code>feature/&lt;feature&gt;/ui/&lt;Feature&gt;.kt</code></td><td>Screen y composables sin estado</td><td>Reciben estado y lambdas; muestran la interfaz y emiten acciones del usuario.</td></tr><tr><td>Presentación</td><td><code>&lt;Feature&gt;ViewModel.kt</code></td><td>State holder de pantalla</td><td>Expone <code>StateFlow</code>, usa <code>viewModelScope</code>, llama al repositorio y reduce resultados a estado visible.</td></tr><tr><td>Presentación</td><td><code>&lt;Feature&gt;State.kt</code></td><td>Contenedor de estado de UI (<code>data class</code>)</td><td>Representa todo lo que una pantalla necesita dibujar: texto, carga, progreso, resultado y error.</td></tr><tr><td>Datos</td><td><code>feature/&lt;feature&gt;/data/*Repository.kt</code></td><td>Repositorio</td><td>Valida entradas, consulta disponibilidad, descarga recursos, invoca la API y libera clientes.</td></tr><tr><td>Datos</td><td><code>data/genai/client/GenAiClientFactory.kt</code> y <code>MlKitGenAiClientFactory.kt</code></td><td>Contrato + implementación/adaptador</td><td>Ocultan la creación concreta de clientes ML Kit y permiten sustituirlos en pruebas.</td></tr><tr><td>Datos</td><td><code>data/genai/model/</code> y <code>mapper/</code></td><td>Modelos, estado sellado y mapeadores</td><td>Definen límites, errores, progreso y traducen tipos del SDK a tipos propios.</td></tr><tr><td>Infraestructura</td><td><code>data/genai/di/GenAiModule.kt</code></td><td>Módulo de inyección</td><td>Indica a Hilt qué implementación debe entregar para cada contrato.</td></tr></tbody></table><h3>Dos estados distintos, dos responsabilidades</h3><table><thead><tr><th>Elemento</th><th>Tipo</th><th>Quién lo produce</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><code>SummarizationState</code>, <code>ChatUiState</code>, etc.</td><td><code>data class</code> de estado de UI</td><td>El <code>ViewModel</code></td><td>Es la fuente de verdad de una pantalla; Compose la recoge con <code>collectAsStateWithLifecycle()</code>.</td></tr><tr><td><code>AiOperationState&lt;T&gt;</code></td><td><code>sealed interface</code> de estado transitorio</td><td>El repositorio</td><td>Describe el ciclo de una operación: <code>Preparing</code>, <code>Downloading</code>, <code>Generating</code>, <code>Success</code> o <code>Failure</code>.</td></tr><tr><td><code>AiException</code>, <code>ModelDownloadProgress</code>, <code>ChatHistoryMessage</code></td><td>Modelos de datos</td><td>Datos y ViewModel</td><td>Transportan información entre capas sin exponer clases de ML Kit a la UI.</td></tr></tbody></table><pre><code>// Patrón concreto de una pantalla&#10;val state: StateFlow&lt;SummarizationState&gt; = _state.asStateFlow() // ViewModel&#10;val state by viewModel.state.collectAsStateWithLifecycle()      // Compose&#10;viewModel.summarize()                                           // evento de usuario</code></pre><label class="check"><input type="checkbox" data-complete="3"> Distingo las capas, los tipos de archivo y el flujo de estado.</label><div class="nav"><a class="back" href="#setup">← Configuración</a><a class="next" href="#clients">Siguiente: ML Kit GenAI →</a></div></section>
-      <section class="step" id="clients" data-step="4"><div class="heading"><span class="number">4.</span><h2>Añade ML Kit GenAI</h2></div><p>Declara las APIs de cada capacidad en <code>app/build.gradle.kts</code>:</p><pre><code>implementation("com.google.mlkit:genai-summarization:1.0.0-beta1")
+      <section class="hero" id="intro" data-title="Introducción">
+        <div class="eyebrow">Android · Taller 1.1</div>
+        <h1>Gemini Nano y ML Kit en tu teléfono</h1>
+        <p class="lede">Recorre diez funciones de una app Android. Sigue una petición desde la pantalla de Compose hasta el modelo local y comprueba qué ocurre cuando falta un componente.</p>
+        <div class="chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Hilt</span><span class="chip">Flow</span><span class="chip">ML Kit GenAI</span></div>
+        <div class="intro-grid">
+          <div><h2>Qué aprenderás</h2><ul>
+            <li>Consultar modelos, gestionar descargas y mostrar resultados parciales.</li>
+            <li>Resumir, corregir y reescribir texto, describir imágenes y conversar en Prompt.</li>
+            <li>Probar una herramienta local y medir similitud con embeddings.</li>
+            <li>Transcribir, sintetizar y traducir voz entre inglés y español.</li>
+          </ul></div>
+          <div><h2>Qué necesitas</h2><ul>
+            <li>Android Studio, JDK 17 y Android SDK Platform 37.1.</li>
+            <li>Conocimientos básicos de Kotlin, Compose y corrutinas.</li>
+            <li>Un teléfono Android 14 o posterior, conexión para las descargas y micrófono. La compatibilidad varía según la función.</li>
+          </ul></div>
+        </div>
+        <p>Los ejemplos son fragmentos del proyecto. Abre el archivo enlazado para ver el contexto y las importaciones. Puedes estudiar el código y ejecutar las pruebas unitarias aunque tu teléfono no admita todas las funciones.</p>
+        <div class="start"><a class="button" href="#setup">Comenzar →</a><span class="duration">Duración estimada de 5 h 30 min</span></div>
+        <p class="resume"><a href="#test">Ver mi lista de prácticas</a> · <span data-count></span></p>
+      </section>
+      <section class="step" id="setup" data-title="Configura el proyecto">
+        <div class="heading"><span class="number"></span><h2>Configura el proyecto</h2></div>
+        <p>Descarga el <a href="https://github.com/epanchanaf/gemini_nano_workshop">repositorio del taller</a> o clónalo con Git. Abre la carpeta que contiene <code>settings.gradle.kts</code> en Android Studio y espera la sincronización de Gradle.</p>
+        <pre data-language="terminal"><code>git clone https://github.com/epanchanaf/gemini_nano_workshop.git
+cd gemini_nano_workshop</code></pre>
+        <p>Selecciona JDK 17 en los ajustes de Gradle e instala la plataforma 37.1 desde SDK Manager. El módulo instalable es <code>app</code>.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/build.gradle.kts">build.gradle.kts</a></figcaption><pre data-language="kotlin"><code>compileSdk {
+    version = release(37) {
+        minorApiLevel = 1
+    }
+}
+
+defaultConfig {
+    applicationId = "com.sdkecuador.gemininano"
+    minSdk = 34
+    targetSdk = 36
+    versionCode = 2
+    versionName = "1.1"
+
+    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+}</code></pre></figure>
+        <p>Genera un APK desde la raíz del proyecto.</p>
+        <pre data-language="terminal"><code>./gradlew :app:assembleDebug</code></pre>
+        <p>Comprueba que exista <code>app/build/outputs/apk/debug/app-debug.apk</code>. Activa la depuración USB en tu teléfono, autoriza el equipo, elige el dispositivo en Android Studio y ejecuta <b>app</b> con Run.</p>
+        <p>En Inicio aparecen diez capacidades y el botón <b>Información del dispositivo</b>. Si ves Diario en lugar de las nuevas funciones, revisa que hayas abierto la rama <code>master</code> con la versión 1.1.</p>
+        <label class="check"><input type="checkbox" data-complete="setup"> Compilé el módulo app y localicé el APK.</label>
+      </section>
+      <section class="step" id="foundation" data-title="Información del dispositivo">
+        <div class="heading"><span class="number"></span><h2>Comprueba la instalación y los permisos</h2></div>
+        <p><code>compileSdk</code> determina las APIs disponibles al compilar. <code>minSdk</code> 34 permite instalar la app desde Android 14. <code>targetSdk</code> 36 indica el nivel de comportamiento de Android al que se adapta. El acceso a los modelos depende también del equipo y sus servicios.</p>
+        <h3>Práctica · Información del dispositivo</h3>
+        <ol><li>En Inicio pulsa <b>Información del dispositivo</b>. Comprueba que la versión de la app sea 1.1 y anota la versión de Android AI Core.</li>
+        <li>Localiza las tres tarjetas de estado de <b>Gemini Nano</b>, <b>ML Kit: resumir</b> y <b>ML Kit: describir imágenes</b>. Toca <b>Actualizar</b> y espera a que termine la consulta.</li>
+        <li>Después de usar Resumen vuelve a esta pantalla y compara los estados. Si el recurso ya estaba listo, puede seguir igual.</li></ol>
+        <p><b>Resultado esperado.</b> Cada tarjeta muestra su propio estado. Las demás capacidades comprueban sus recursos al utilizarlas. Actualizar consulta los estados sin iniciar una descarga.</p>
+        <p>Sigue <code>refresh()</code> en <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/info/ui/ModelStatusViewModel.kt">ModelStatusViewModel.kt</a> hasta <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/info/data/AiCoreStatusRepository.kt">AiCoreStatusRepository.kt</a>. El repositorio crea tres clientes temporales y los cierra en <code>finally</code>.</p>
+        <h3>Permisos</h3>
+        <p>Revisa <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/AndroidManifest.xml">AndroidManifest.xml</a>. <code>INTERNET</code> permite acceder a la red. Dictado y traducción solicitan <code>RECORD_AUDIO</code> al iniciar la captura. Para escuchar un texto, la app solo necesita reproducir audio.</p>
+        <p>Si falta AI Core, revisa las actualizaciones en Servicios del sistema y la compatibilidad de tu modelo de teléfono. Anota la limitación y continúa con las pruebas locales.</p>
+        <label class="check"><input type="checkbox" data-complete="foundation"> Consulté las versiones y los tres estados.</label>
+      </section>
+      <section class="step" id="architecture" data-title="Arquitectura MVVM">
+        <div class="heading"><span class="number"></span><h2>Sigue una acción por la arquitectura MVVM</h2></div>
+        <p>La versión 1.1 organiza el código por función. Por ejemplo, <code>feature/prompt/ui/</code> contiene la pantalla y su ViewModel, y <code>feature/prompt/data/</code> contiene el repositorio. El código compartido vive en <code>data/genai/</code> y <code>ui/</code>. Esta versión retiró el Diario y sus dependencias de Room y A2UI.</p>
+        <p>En MVVM (Model-View-ViewModel), la pantalla emite acciones y observa el estado que publica el ViewModel. El repositorio se ocupa del cliente de ML Kit. Sigue el ejemplo de Resumen de arriba abajo y el resultado en sentido inverso.</p>
+        <pre aria-label="Flujo de una operación de resumen"><code>Acción     Pantalla → ViewModel → Repositorio → ML Kit
+Resultado  Pantalla ← StateFlow ← Flow de eventos ← ML Kit</code></pre>
+        <table><thead><tr><th>Archivo</th><th>Responsabilidad</th></tr></thead><tbody>
+        <tr><td><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/MyApplication.kt">MyApplication.kt</a> y <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/MainActivity.kt">MainActivity.kt</a></td><td>Activan Hilt mediante <code>@HiltAndroidApp</code> y <code>@AndroidEntryPoint</code>. La actividad inicia Compose con el tema y la navegación.</td></tr>
+        <tr><td><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/ui/nav/Feature.kt">Feature.kt</a> y <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/ui/nav/AppNavigation.kt">AppNavigation.kt</a></td><td>Definen títulos, iconos y rutas. El <code>NavHost</code> conecta Inicio, Información y las diez pantallas.</td></tr>
+        <tr><td><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/summarization/ui/Summarization.kt">Summarization.kt</a></td><td>Observa el estado con <code>collectAsStateWithLifecycle()</code> y envía la acción de resumir.</td></tr>
+        <tr><td><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/summarization/ui/SummarizationViewModel.kt">SummarizationViewModel.kt</a> y <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/summarization/ui/SummarizationState.kt">SummarizationState.kt</a></td><td>Transforman progreso, texto y errores en un estado de pantalla observable con <code>StateFlow</code>.</td></tr>
+        <tr><td><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/summarization/data/SummarizationRepository.kt">SummarizationRepository.kt</a></td><td>Valida, prepara el modelo, solicita el resumen y libera el cliente.</td></tr>
+        <tr><td><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/data/genai/model/AiOperationState.kt">AiOperationState.kt</a> y <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/data/genai/model/AiException.kt">AiException.kt</a></td><td>Representan los eventos de una operación y sus posibles fallos. El ViewModel traduce los fallos con <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/ui/components/AiErrorMessages.kt">AiErrorMessages.kt</a>.</td></tr>
+        </tbody></table>
+        <p><b>Exploración.</b> Busca <code>Feature.Prompt.route</code> en la navegación. Comprueba que abre <code>ChatScreen</code> y sigue el botón Enviar hasta <code>ChatViewModel.onSend()</code>. Los nombres internos conservan «Chat» y la pantalla se llama «Prompt».</p>
+        <label class="check"><input type="checkbox" data-complete="architecture"> Identifiqué la pantalla, su estado y el repositorio.</label>
+      </section>
+      <section class="step" id="clients" data-title="Dependencias y clientes">
+        <div class="heading"><span class="number"></span><h2>Configura ML Kit GenAI y App Functions</h2></div>
+        <p>Compara este único bloque con <code>dependencies</code> en <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/build.gradle.kts">build.gradle.kts</a>. El proyecto ya incluye las diez APIs, la biblioteca común y App Functions con su compilador KSP. Conserva las versiones del taller al reproducir los ejemplos.</p>
+        <pre data-language="kotlin"><code>implementation("com.google.mlkit:genai-summarization:1.0.0-beta1")
 implementation("com.google.mlkit:genai-image-description:1.0.0-beta1")
 implementation("com.google.mlkit:genai-rewriting:1.0.0-beta1")
 implementation("com.google.mlkit:genai-proofreading:1.0.0-beta1")
-implementation("com.google.mlkit:genai-prompt:1.0.0-beta4")
-implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha1")</code></pre><p>Aísla los clientes del SDK en una fábrica para que los repositorios sean testeables:</p><pre><code>interface GenAiClientFactory {
+implementation("com.google.mlkit:genai-prompt:1.0.0-beta5")
+implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha2")
+implementation("com.google.mlkit:genai-text-to-speech:1.0.0-alpha1")
+implementation("com.google.mlkit:common:18.10.0")
+implementation("com.google.mlkit:genai-speech-translation:1.0.0-alpha1")
+implementation("com.google.mlkit:genai-agent:1.0.0-alpha1")
+implementation("com.google.mlkit:genai-embedding:1.0.0-alpha1")
+implementation("androidx.appfunctions:appfunctions:1.0.0-alpha13")
+ksp("androidx.appfunctions:appfunctions-compiler:1.0.0-alpha13")</code></pre>
+        <p><code>gradle/libs.versions.toml</code> centraliza Kotlin, Compose, Hilt y corrutinas. Las versiones de arriba se declaran directamente en el módulo. Varias son preliminares y sus firmas pueden cambiar.</p>
+        <h3>Creación de clientes</h3>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/data/genai/client/GenAiClientFactory.kt">GenAiClientFactory.kt</a></figcaption><pre data-language="kotlin"><code>interface GenAiClientFactory {
     fun createGenerativeModel(): GenerativeModel
+
     fun createSummarizer(): Summarizer
+
     fun createProofreader(): Proofreader
+
     fun createRewriter(style: RewriteStyle): Rewriter
+
     fun createImageDescriber(): ImageDescriptionClient
+
     fun createSpeechRecognizer(options: SpeechRecognizerOptions): SpeechRecognizer
-}</code></pre><p><code>ImageDescriptionClient</code> es el adaptador pequeño del proyecto sobre <code>ImageDescriber</code>; facilita las pruebas y encapsula las llamadas asíncronas del SDK.</p><pre><code>@Module
+}</code></pre></figure>
+        <p><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/data/genai/client/MlKitGenAiClientFactory.kt">MlKitGenAiClientFactory.kt</a> implementa el contrato. Configura los idiomas y estilos y devuelve un cliente nuevo a cada solicitante. <code>ImageDescriptionClient</code> adapta la API asíncrona de <code>ImageDescriber</code> para usarla desde corrutinas y pruebas.</p>
+        <p>La fábrica cubre texto, imágenes y dictado. El agente también pide el modelo generativo a la fábrica. Embeddings, síntesis y traducción usan sus propios puntos de entrada del SDK.</p>
+        <label class="check"><input type="checkbox" data-complete="clients"> Localicé las dependencias y distinguí los clientes de la fábrica.</label>
+      </section>
+      <section class="step" id="availability" data-title="Modelo y descarga">
+        <div class="heading"><span class="number"></span><h2>Gestiona la disponibilidad y la descarga</h2></div>
+        <p>Antes de inferir, las tareas de texto e imagen llaman a <code>prepareModel</code>. Compara las cuatro posibilidades con la pantalla de Información.</p>
+        <table><thead><tr><th>Estado</th><th>Mensaje en pantalla</th><th>Acción</th></tr></thead><tbody>
+        <tr><td><code>AVAILABLE</code></td><td>Descargado y listo</td><td>Continúa con la generación.</td></tr>
+        <tr><td><code>DOWNLOADABLE</code></td><td>Sin descargar</td><td>Al usar la función, descarga y comprueba otra vez.</td></tr>
+        <tr><td><code>DOWNLOADING</code></td><td>Descargando</td><td>Espera y reintenta después.</td></tr>
+        <tr><td><code>UNAVAILABLE</code></td><td>No compatible con este dispositivo</td><td>Revisa hardware, sistema y disponibilidad de la API.</td></tr>
+        </tbody></table>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/data/genai/repository/AiOperations.kt">AiOperations.kt</a></figcaption><pre data-language="kotlin"><code>internal suspend fun prepareModel(
+    statusProvider: suspend () -&gt; AiCoreFeatureStatus,
+    download: suspend () -&gt; Unit
+) {
+    when (val status = statusProvider()) {
+        AiCoreFeatureStatus.DOWNLOADABLE -&gt; {
+            download()
+            requireAvailable(statusProvider())
+        }
+        else -&gt; requireAvailable(status)
+    }
+}</code></pre></figure>
+        <p><code>requireAvailable</code> solo permite continuar si el recurso está listo. Observa cómo <code>val status</code> conserva el primer resultado para la rama <code>else</code> y la segunda consulta detecta una descarga incompleta.</p>
+        <p><b>Predicción.</b> Si el estado pasa de <code>DOWNLOADABLE</code> a <code>DOWNLOADING</code>, ¿qué recibirá la interfaz?</p>
+        <details><summary>Comprobar respuesta</summary><p>El repositorio lanza <code>AiException.ModelUnavailable</code> con el motivo <code>DOWNLOADING</code>. El flujo publica un fallo y la pantalla puede pedir un reintento.</p></details>
+        <label class="check"><input type="checkbox" data-complete="availability"> Distingo una descarga en curso de un modelo listo.</label>
+      </section>
+      <section class="step" id="state-deep" data-title="Compose y Flow">
+        <div class="heading"><span class="number"></span><h2>Observa Compose, MVVM y Flow</h2></div>
+        <p>En Resumen, <code>MutableStateFlow</code> permanece privado. El ViewModel expone una vista de solo lectura. Cada cambio de estado permite a Compose actualizar los elementos que lo observan.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/summarization/ui/SummarizationViewModel.kt">SummarizationViewModel.kt</a></figcaption><pre data-language="kotlin"><code>private val _state = MutableStateFlow(SummarizationState())
+val state: StateFlow&lt;SummarizationState&gt; = _state.asStateFlow()
+
+private var job: Job? = null
+
+fun onInputChange(input: String) {
+    if (input.estimatedTokenCount() &gt; AiInputLimits.MAX_SUMMARY_TOKENS) return
+    _state.update { it.copy(input = input, errorMessage = null) }
+}
+
+fun summarize() {
+    val text = state.value.input.trim()
+    if (state.value.isLoading) return
+    job?.cancel()
+    job = viewModelScope.launch(Dispatchers.IO) {
+        repository.summarizeText(text).collect(::handleOperation)
+    }
+}</code></pre></figure>
+        <p>Una función <code>suspend</code> puede suspenderse antes de devolver un resultado. Aquí <code>summarizeText</code> devuelve un <code>Flow</code> para entregar varios eventos durante la misma petición.</p>
+        <h3>Práctica de depuración</h3>
+        <ol><li>Coloca puntos de interrupción en <code>summarize()</code> y <code>handleOperation()</code>. Inicia la app con Debug.</li><li>En <b>Resumen</b>, pulsa <b>Cargar ejemplo</b> y <b>Resumir</b>. Reanuda la ejecución después de cada pausa.</li><li>Inspecciona <code>operation</code> y <code>state.value</code>. ¿En qué momento se activa <code>isLoading</code>?</li></ol>
+        <details><summary>Contrastar el resultado</summary><p><code>Preparing</code> activa la carga. Durante la generación, cada fragmento se suma a <code>summary</code>. Al llegar <code>Success</code>, el resultado completo reemplaza el borrador. Un error también finaliza la carga.</p></details>
+        <label class="check"><input type="checkbox" data-complete="state-deep"> Seguí la acción desde Compose hasta el estado visible.</label>
+      </section>
+      <section class="step" id="lifecycle-deep" data-title="Ciclo de vida e inyección">
+        <div class="heading"><span class="number"></span><h2>Inyecta los clientes y controla su ciclo de vida</h2></div>
+        <p>Hilt resuelve la interfaz de la fábrica con este enlace. En una prueba unitaria puedes construir un repositorio con una implementación de prueba que devuelva clientes controlados.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/data/genai/di/GenAiModule.kt">GenAiModule.kt</a></figcaption><pre data-language="kotlin"><code>@Module
 @InstallIn(SingletonComponent::class)
 abstract class GenAiModule {
     @Binds
     abstract fun bindGenAiClientFactory(factory: MlKitGenAiClientFactory): GenAiClientFactory
-}</code></pre><label class="check"><input type="checkbox" data-complete="4"> Las dependencias y la fábrica están configuradas.</label><div class="nav"><a class="back" href="#architecture">← Arquitectura</a><a class="next" href="#availability">Siguiente: modelo →</a></div></section>
-      <section class="step" id="availability" data-step="5"><div class="heading"><span class="number">5.</span><h2>Gestiona disponibilidad y descarga</h2></div><p>Una función no siempre está lista. Traduce el estado del SDK a un modelo propio y emite una secuencia uniforme para la UI.</p><pre><code>sealed interface AiOperationState&lt;out T&gt; {
-    data object Preparing : AiOperationState&lt;Nothing&gt;
-    data class Downloading(val progress: ModelDownloadProgress) : AiOperationState&lt;Nothing&gt;
-    data class Generating&lt;T&gt;(val partialResult: T? = null) : AiOperationState&lt;T&gt;
-    data class Success&lt;T&gt;(val result: T) : AiOperationState&lt;T&gt;
-    data class Failure(val error: AiException) : AiOperationState&lt;Nothing&gt;
-}</code></pre><pre><code>internal suspend fun prepareModel(status: suspend () -&gt; AiCoreFeatureStatus, download: suspend () -&gt; Unit) {
-    when (status()) {
-        AiCoreFeatureStatus.DOWNLOADABLE -&gt; { download(); requireAvailable(status()) }
-        AiCoreFeatureStatus.AVAILABLE -&gt; Unit
-        else -&gt; throw AiException.ModelUnavailable(...)
+}</code></pre></figure>
+        <p><code>@ViewModelScoped</code> permite compartir una instancia dentro de un ViewModel. Por ejemplo, <code>ChatViewModel</code> cierra su repositorio en <code>onCleared()</code>. En cambio, <code>EmbeddingsRepository</code> y <code>AiCoreStatusRepository</code> carecen de esa anotación y cierran los clientes de cada operación en <code>finally</code>.</p>
+        <h3>Eventos de una operación de texto o imagen</h3>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/data/genai/repository/AiOperations.kt">AiOperations.kt</a></figcaption><pre data-language="kotlin"><code>internal fun &lt;T&gt; aiOperation(
+    validate: () -&gt; Unit,
+    prepare: suspend (onDownloadProgress: (ModelDownloadProgress) -&gt; Unit) -&gt; Unit,
+    generate: suspend (onPartialResult: (T) -&gt; Unit) -&gt; T
+): Flow&lt;AiOperationState&lt;T&gt;&gt; = channelFlow {
+    try {
+        validate()
+        send(AiOperationState.Preparing)
+        prepare { progress -&gt; trySend(AiOperationState.Downloading(progress)) }
+        send(AiOperationState.Generating())
+        val result = generate { partial -&gt; trySend(AiOperationState.Generating(partial)) }
+        send(AiOperationState.Success(result))
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Exception) {
+        send(AiOperationState.Failure(error.toAiException(AiOperation.GENERATION)))
     }
-}</code></pre><div class="callout warning"><div><b>No continúes aún</b><p><code>DOWNLOADABLE</code> no equivale a listo: espera la descarga y vuelve a comprobar el estado.</p></div></div><label class="check"><input type="checkbox" data-complete="5"> La UI representa preparación, descarga y error.</label><div class="nav"><a class="back" href="#clients">← Anterior</a><a class="next" href="#summary">Siguiente: resumen →</a></div></section>
-      <section class="step" id="summary" data-step="6"><div class="heading"><span class="number">6.</span><h2>Crea el resumen</h2></div><p>El repositorio posee el cliente, valida la entrada, prepara el modelo y emite estados que el <code>ViewModel</code> adapta a la interfaz. La pantalla ofrece <b>Cargar ejemplo</b> para probar la función sin buscar un artículo.</p><div class="callout warning"><div><b>Idioma del resumen</b><p>Esta API de resumen está configurada para inglés; usa artículos en inglés, incluido el ejemplo de la app. ML Kit no ofrece resumen en español mediante esta API.</p></div></div><pre><code>fun summarizeText(text: String): Flow&lt;AiOperationState&lt;String&gt;&gt; = aiOperation(
-    validate = { validateTextInput(text, minimumCharacters = 400, maximumEstimatedTokens = 4_000) },
-    prepare = ::prepare
-) { onToken -&gt;
-    summarizer.runInference(SummarizationRequest.builder(text).build(), onToken).await().summary
-}</code></pre><div class="callout tip"><div><b>Buenas prácticas</b><p>Cierra el repositorio en <code>onCleared()</code>; las instancias de ML Kit usan recursos que deben liberarse junto con el ViewModel.</p></div></div><label class="check"><input type="checkbox" data-complete="6"> El resumen valida, descarga y actualiza la interfaz.</label><div class="nav"><a class="back" href="#availability">← Anterior</a><a class="next" href="#chat">Siguiente: chat →</a></div></section>
-      <section class="step" id="chat" data-step="7"><div class="heading"><span class="number">7.</span><h2>Implementa el chat con texto e imágenes</h2></div><p><a href="https://developers.google.com/ml-kit/genai/prompt/android/get-started">Prompt API</a> permite instrucciones personalizadas. El chat conserva el streaming para texto; cuando se adjunta una imagen construye una solicitud multimodal con <code>ImagePart</code> y <code>TextPart</code>. Combina el prompt y el historial antes de validar el conteo real de tokens.</p><pre><code>private suspend fun validatePromptTokens(request: GenerateContentRequest) {
+}</code></pre></figure>
+        <p>La validación ocurre antes de <code>Preparing</code>. <code>Downloading</code> es opcional. <code>Generating</code> puede llegar sin contenido o con fragmentos. El flujo termina con <code>Success</code> o <code>Failure</code> y propaga las cancelaciones. <code>AiException</code> diferencia errores de entrada, modelo, descarga, generación y resultado vacío.</p>
+        <p><b>Comprueba el contrato.</b> Abre <code>AiOperationsTest.kt</code> en <code>app/src/test</code>. Localiza el caso de entrada inválida y verifica que el repositorio evita preparar el modelo. Las APIs de agente, embeddings y voz usan eventos o estados propios.</p>
+        <label class="check"><input type="checkbox" data-complete="lifecycle-deep"> Identifiqué quién crea y libera cada cliente.</label>
+      </section>
+      <section class="step" id="summary" data-title="Resumen">
+        <div class="heading"><span class="number"></span><h2>Resume un artículo en inglés</h2></div>
+        <p>La fábrica configura <code>ARTICLE</code>, <code>ENGLISH</code> y <code>THREE_BULLETS</code>. Resumen admite desde 400 caracteres de texto recortado hasta 4 000 tokens estimados. Consulta los límites en <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/data/genai/model/AiInputLimits.kt">AiInputLimits.kt</a>.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/summarization/data/SummarizationRepository.kt">SummarizationRepository.kt</a></figcaption><pre data-language="kotlin"><code>fun validateInput(text: String) = validateTextInput(
+    text = text,
+    minimumCharacters = AiInputLimits.MIN_SUMMARY_CHARACTERS,
+    maximumEstimatedTokens = AiInputLimits.MAX_SUMMARY_TOKENS
+)
+
+fun summarizeText(text: String): Flow&lt;AiOperationState&lt;String&gt;&gt; = aiOperation(
+    validate = { validateInput(text) },
+    prepare = ::prepare,
+    generate = { onPartialResult -&gt; summarize(text, onPartialResult) }
+)
+
+suspend fun summarize(text: String, onToken: (String) -&gt; Unit): String = aiCall(AiOperation.GENERATION) {
+    validateInput(text)
+    requireAvailable(featureStatus())
+    val summary = summarizer.runInference(SummarizationRequest.builder(text).build(), onToken).await().summary
+    summary.requireResult()
+}</code></pre></figure>
+        <div class="practice" id="lab-summarization">
+          <h3>Práctica · Resumen</h3>
+          <ol><li>Escribe una frase breve y comprueba que <b>Resumir</b> está deshabilitado.</li><li>Pulsa <b>Cargar ejemplo</b> y después <b>Resumir</b>. Espera la primera descarga si hace falta.</li><li>Compara las ideas con el artículo, pulsa <b>Cerrar</b> y revisa el estado en Información del dispositivo.</li></ol>
+          <p><strong>Resultado esperado.</strong> Aparece un resumen en inglés con las ideas principales. La configuración pide tres viñetas.</p>
+          <details><summary>Si el resultado es distinto</summary><p>Verifica la longitud, el idioma del artículo y la disponibilidad de ML Kit para resumir.</p></details>
+          <label class="check"><input type="checkbox" data-complete="lab-summarization"> Verifiqué el resultado de Resumen.</label>
+        </div>
+      </section>
+      <section class="step" id="chat" data-title="Prompt multimodal">
+        <div class="heading"><span class="number"></span><h2>Usa Prompt con texto e imágenes</h2></div>
+        <p>Abre <b>Prompt</b>. <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/prompt/ui/ChatViewModel.kt">ChatViewModel.kt</a> limita cada mensaje a <b>1 024 tokens estimados</b>. La app aproxima un token por cada cuatro caracteres. El modelo cuenta después la petición completa con historial e imagen y reserva <b>256 tokens</b> para la salida.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/prompt/data/ChatRepository.kt">ChatRepository.kt</a></figcaption><pre data-language="kotlin"><code>private suspend fun validatePromptTokens(request: GenerateContentRequest) {
     val inputTokens = model.countTokens(request).totalTokens
-    val allowed = (model.getTokenLimit() - MAX_CHAT_OUTPUT_TOKENS).coerceAtLeast(0)
-    if (inputTokens &gt; allowed) throw AiException.InvalidInput(InputProblem.TEXT_TOO_LONG)
+    val maximumInputTokens = (model.getTokenLimit() - AiInputLimits.MAX_CHAT_OUTPUT_TOKENS)
+        .coerceAtLeast(0)
+    if (inputTokens &gt; maximumInputTokens) {
+        throw AiException.InvalidInput(
+            problem = InputProblem.TEXT_TOO_LONG,
+            maximumTokens = maximumInputTokens,
+            actualTokens = inputTokens
+        )
+    }
+}</code></pre></figure>
+        <h3>Dos formas de recibir respuestas</h3>
+        <p>En la <a href="https://developers.google.com/ml-kit/genai/prompt/android/get-started">API Prompt</a>, el repositorio usa streaming para texto. Cuando hay una imagen activa, envía las dos partes juntas y espera la respuesta completa. Si se omite el texto, <code>DEFAULT_IMAGE_PROMPT</code> solicita una descripción breve en español.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/prompt/data/ChatRepository.kt">ChatRepository.kt</a></figcaption><pre data-language="kotlin"><code>val activeImage = image ?: history.lastOrNull { it.isFromUser &amp;&amp; it.image != null }?.image
+if (activeImage != null) validateInput(DEFAULT_IMAGE_PROMPT, activeImage)
+val message = (prompt.takeIf { it.isNotBlank() } ?: DEFAULT_IMAGE_PROMPT)
+    .withHistory(history, activeImage != null &amp;&amp; image == null)
+val request = if (activeImage == null) {
+    GenerateContentRequest.Builder(TextPart(message))
+} else {
+    GenerateContentRequest.Builder(ImagePart(activeImage), TextPart(message))
+}
+    .apply { maxOutputTokens = AiInputLimits.MAX_CHAT_OUTPUT_TOKENS }.build()
+validatePromptTokens(request)
+if (activeImage == null) {
+    emitAll(model.generateContentStream(request).map { it.candidates.firstOrNull()?.text.orEmpty() })
+} else {
+    emit(model.generateContent(request).candidates.firstOrNull()?.text.orEmpty())
+}</code></pre></figure>
+        <p>La interfaz crea una burbuja al comenzar a generar y agrega los fragmentos. La última imagen del historial sigue activa en las preguntas posteriores. Una nueva imagen cambia el contexto visual.</p>
+        <div class="practice" id="lab-prompt">
+          <h3>Práctica · Prompt</h3>
+          <ol><li>Empieza una conversación sin foto. Envía «Explica en tres frases cómo se forma un arcoíris». Observa cómo aparece el texto.</li><li>Pulsa <b>Adjuntar imagen</b>, elige un paisaje y pulsa <b>Enviar</b> sin escribir.</li><li>Sin volver a adjuntar la foto, pregunta «¿Qué se ve en primer plano?». Contrasta la respuesta con la imagen.</li></ol>
+          <p><strong>Resultado esperado.</strong> El texto inicial puede llegar por fragmentos. Las respuestas con imagen aparecen completas y la segunda pregunta reutiliza la foto.</p>
+          <details><summary>Si el resultado es distinto</summary><p>Acorta el mensaje o inicia otra conversación para reducir el historial. Si falla la imagen, prueba otra foto y revisa los límites del selector.</p></details>
+          <label class="check"><input type="checkbox" data-complete="lab-prompt"> Verifiqué el resultado de Prompt.</label>
+        </div>
+      </section>
+      <section class="step" id="features" data-title="Corrección, estilo, imagen y dictado">
+        <div class="heading"><span class="number"></span><h2>Corrige, reescribe, describe y transcribe</h2></div>
+        <p>Estas operaciones tienen clientes especializados. Corrección y Reescritura usan español y aceptan un máximo de <b>255 tokens estimados</b> por mensaje.</p>
+        <h3>Corrección y estilo</h3>
+        <p><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/proofreading/data/ProofreadingRepository.kt">ProofreadingRepository.kt</a> devuelve la primera sugerencia útil. <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/rewriting/data/RewritingRepository.kt">RewritingRepository.kt</a> cierra el cliente anterior al preparar otro estilo. Desliza la fila de estilos para ver Parafrasear, Acortar, Ampliar, Amigable y Profesional.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/data/genai/client/MlKitGenAiClientFactory.kt">MlKitGenAiClientFactory.kt</a></figcaption><pre data-language="kotlin"><code>override fun createProofreader(): Proofreader = Proofreading.getClient(
+    ProofreaderOptions.builder(context)
+        .setInputType(ProofreaderOptions.InputType.KEYBOARD)
+        .setLanguage(ProofreaderOptions.Language.SPANISH)
+        .build()
+)
+
+override fun createRewriter(style: RewriteStyle): Rewriter = Rewriting.getClient(
+    RewriterOptions.builder(context)
+        .setOutputType(style.toMlKitOutputType())
+        .setLanguage(RewriterOptions.Language.SPANISH)
+        .build()
+)</code></pre></figure>
+        <div class="practice" id="lab-proofreading">
+          <h3>Práctica · Corrección</h3>
+          <ol><li>Reemplaza el contenido por «Ayer mis amigos fue al parque y jugo futbol».</li><li>Toca <b>Corregir</b>. Compara la concordancia verbal y las tildes antes de pulsar <b>Usar corrección</b>.</li></ol>
+          <p><strong>Resultado esperado.</strong> La tarjeta propone cambios. Al aceptarlos, el texto del campo coincide con la sugerencia elegida.</p>
+          <details><summary>Si el resultado es distinto</summary><p>Prueba una sola falta evidente, por ejemplo «Los niños juega». Revisa el idioma y el contador de tokens.</p></details>
+          <label class="check"><input type="checkbox" data-complete="lab-proofreading"> Verifiqué el resultado de Corrección.</label>
+        </div>
+        <div class="practice" id="lab-rewrite">
+          <h3>Práctica · Reescritura</h3>
+          <ol><li>Escribe «Mándame el informe hoy antes de las cinco, por favor». Elige <b>Profesional</b> y toca <b>Reescribir</b>.</li><li>Conserva el original, cambia a <b>Amigable</b> y vuelve a pulsar <b>Reescribir</b>. Compara el tono y la hora límite.</li><li>Pulsa <b>Usar esta versión</b> para aplicar la segunda propuesta.</li></ol>
+          <p><strong>Resultado esperado.</strong> Puedes distinguir el tono de las dos propuestas y comprobar si conservan el plazo. La versión aceptada sustituye la entrada.</p>
+          <details><summary>Si el resultado es distinto</summary><p>Si los resultados son similares, compara Acortar y Ampliar con el mismo texto y revisa el estilo seleccionado.</p></details>
+          <label class="check"><input type="checkbox" data-complete="lab-rewrite"> Verifiqué el resultado de Reescritura.</label>
+        </div>
+        <h3>Una descripción sin instrucciones</h3>
+        <p>La <a href="https://developers.google.com/ml-kit/genai/image-description/android">API de descripción</a> recibe un bitmap. Tanto aquí como en Prompt el selector ajusta las fotos a 2 048 píxeles por lado y 4 megapíxeles como máximo.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/image_description/data/ImageDescriptionRepository.kt">ImageDescriptionRepository.kt</a></figcaption><pre data-language="kotlin"><code>suspend fun describe(bitmap: Bitmap): String = aiCall(AiOperation.GENERATION) {
+    validateInput(bitmap)
+    requireAvailable(featureStatus())
+    imageDescriber.runInference(ImageDescriptionRequest.builder(bitmap).build())
+        .description.requireResult()
+}</code></pre></figure>
+        <div class="practice" id="lab-image_description">
+          <h3>Práctica · Descripción de imágenes</h3>
+          <ol><li>Pulsa <b>Elegir una imagen</b> y usa el mismo paisaje del ejercicio de Prompt. La selección inicia la descripción.</li><li>Compara el idioma y los detalles con la respuesta de Prompt. Pulsa <b>Limpiar</b>.</li></ol>
+          <p><strong>Resultado esperado.</strong> Aparece una descripción breve en inglés sin escribir una pregunta. Limpiar retira el resultado.</p>
+          <details><summary>Si el resultado es distinto</summary><p>Elige una foto nítida con un objeto reconocible. Comprueba el estado de ML Kit para describir imágenes.</p></details>
+          <label class="check"><input type="checkbox" data-complete="lab-image_description"> Verifiqué el resultado de Descripción de imágenes.</label>
+        </div>
+        <h3>Dictado con el reconocedor local</h3>
+        <p>La <a href="https://developers.google.com/ml-kit/genai/speech-recognition/android">API de reconocimiento</a> usa <code>es-ES</code> y <code>MODE_BASIC</code>. En este modo interviene el reconocedor tradicional del dispositivo. La app comprueba su disponibilidad antes de abrir el micrófono.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/speech_recognition/data/SpeechRecognitionRepository.kt">SpeechRecognitionRepository.kt</a></figcaption><pre data-language="kotlin"><code>private val recognizer: SpeechRecognizer = clientFactory.createSpeechRecognizer(
+    speechRecognizerOptions {
+        locale = Locale.forLanguageTag("es-ES")
+        preferredMode = SpeechRecognizerOptions.Mode.MODE_BASIC
+    }
+)
+
+fun transcribeFromMicrophone(onReady: () -&gt; Unit = {}): Flow&lt;SpeechRecognizerResponse&gt; = flow {
+    ensureModelIsReady()
+    val request = speechRecognizerRequest {
+        audioSource = AudioSource.fromMic()
+    }
+    onReady()
+    emitAll(recognizer.startRecognition(request))
 }
 
-fun streamResponse(prompt: String, history: List&lt;ChatHistoryMessage&gt;, image: Bitmap?): Flow&lt;String&gt; = flow {
-    val activeImage = image ?: history.lastOrNull { it.isFromUser &amp;&amp; it.image != null }?.image
-    val message = (prompt.ifBlank { DEFAULT_IMAGE_PROMPT })
-        .withHistory(history, activeImage != null &amp;&amp; image == null)
-    val builder = if (activeImage == null) {
-        GenerateContentRequest.Builder(TextPart(message))
-    } else {
-        GenerateContentRequest.Builder(ImagePart(activeImage), TextPart(message))
-    }
-    val request = builder.apply { maxOutputTokens = 256 }.build()
-    validatePromptTokens(request)
-    if (activeImage == null) {
-        emitAll(model.generateContentStream(request).map { it.candidates.firstOrNull()?.text.orEmpty() })
-    } else {
-        emit(model.generateContent(request).candidates.firstOrNull()?.text.orEmpty())
-    }
-}</code></pre><p>En la interfaz, agrega un selector de imágenes y una vista previa; permite enviar una imagen sin texto usando <code>DEFAULT_IMAGE_PROMPT</code>. El <code>ViewModel</code> mantiene la imagen adjunta para las preguntas posteriores. Para texto, crea una burbuja vacía al recibir <code>Generating</code> y añade los fragmentos; para imagen, muestra la respuesta completa. Valida el tamaño del bitmap y cierra el modelo al terminar.</p><label class="check"><input type="checkbox" data-complete="7"> Puedo enviar texto o una imagen en el chat y recibir una respuesta.</label><div class="nav"><a class="back" href="#summary">← Anterior</a><a class="next" href="#features">Siguiente: capacidades →</a></div></section>
-      <section class="step" id="features" data-step="8"><div class="heading"><span class="number">8.</span><h2>Añade más capacidades</h2></div><table><thead><tr><th>Función</th><th>Cliente</th><th>Precaución</th></tr></thead><tbody><tr><td>Corrección</td><td><code>Proofreader</code></td><td>Limita la entrada a menos de 256 tokens y configura español.</td></tr><tr><td>Reescritura</td><td><code>Rewriter</code></td><td>Limita la entrada a menos de 256 tokens, configura español y cierra el cliente anterior.</td></tr><tr><td>Descripción de imagen</td><td><code>ImageDescriber</code></td><td>Comprueba <code>checkFeatureStatus()</code>, descarga si corresponde y valida el bitmap.</td></tr><tr><td>Dictado</td><td><code>SpeechRecognizer</code></td><td>Solicita <code>RECORD_AUDIO</code> y usa <code>MODE_BASIC</code> con <code>es-ES</code> (beta).</td></tr></tbody></table><p>La pantalla independiente de descripción no usa un prompt: solicita una descripción breve a la <a href="https://developers.google.com/ml-kit/genai/image-description/android">API especializada</a>. Esta API ofrece actualmente resultados en inglés; para preguntas personalizadas sobre la imagen usa el chat multimodal del paso anterior. En el repositorio, <code>imageDescriber</code> es el adaptador suspendible <code>ImageDescriptionClient</code>.</p><pre><code>val result = imageDescriber.runInference(
-    ImageDescriptionRequest.builder(bitmap).build()
+suspend fun stop() = recognizer.stopRecognition()</code></pre></figure>
+        <div class="practice" id="lab-speech_recognition">
+          <h3>Práctica · Reconocimiento de voz</h3>
+          <ol><li>Pulsa <b>Iniciar dictado</b>, autoriza el micrófono y espera a que termine la preparación.</li><li>Di «La reunión empieza mañana a las nueve». Haz una pausa y pulsa <b>Detener dictado</b>.</li></ol>
+          <p><strong>Resultado esperado.</strong> La frase se transcribe en español. Pueden aparecer resultados parciales y tiempos de inicio de las últimas doce palabras.</p>
+          <details><summary>Si el resultado es distinto</summary><p>Comprueba el permiso de micrófono, el idioma español y que ninguna otra sesión esté grabando.</p></details>
+          <label class="check"><input type="checkbox" data-complete="lab-speech_recognition"> Verifiqué el resultado de Reconocimiento de voz.</label>
+        </div>
+      </section>
+      <section class="step" id="advanced-deep" data-title="Flujos agénticos">
+        <div class="heading"><span class="number"></span><h2>Consulta una herramienta con el agente</h2></div>
+        <p>En <b>Flujos agénticos</b>, el modelo puede pedir a la propia app el catálogo de funciones. La herramienta <code>list_capabilities</code> devuelve una cadena fija y solo admite llamadas de esta app mediante el nivel <code>SELF</code>.</p>
+        <h3>1. Declara una herramienta de lectura</h3>
+        <p>Localiza el servicio en <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/AndroidManifest.xml">AndroidManifest.xml</a>. El compilador KSP genera <code>WorkshopToolsService</code> a partir de la declaración. El manifiesto registra el servicio y los metadatos XML de App Functions.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/agent/tools/WorkshopTools.kt">WorkshopTools.kt</a></figcaption><pre data-language="kotlin"><code>@AppFunctionServiceEntryPoint(
+    serviceName = "WorkshopToolsService",
+    appFunctionXmlFileName = "workshop_tools"
 )
-val description = result.description</code></pre><p>Para el dictado local, usa la <a href="https://developers.google.com/ml-kit/genai/speech-recognition/android">API Speech Recognition</a>. Declara <code>RECORD_AUDIO</code> en el manifiesto, solicita el permiso en tiempo de ejecución y configura el idioma. El modo Basic utiliza reconocimiento tradicional del dispositivo, no Gemini Nano; el modo Advanced tiene disponibilidad más limitada.</p><pre><code>val recognizer = factory.createSpeechRecognizer(speechRecognizerOptions {
-    locale = Locale.forLanguageTag("es-ES")
-    preferredMode = SpeechRecognizerOptions.Mode.MODE_BASIC
-})
-val request = speechRecognizerRequest { audioSource = AudioSource.fromMic() }
-recognizer.startRecognition(request).collect { response -&gt;
-    // Muestra PartialTextResponse y FinalTextResponse en la UI.
-}</code></pre><div class="callout warning"><div><b>Valida las entradas</b><p>Reduce cada imagen a 2 048 píxeles por lado y 4 megapíxeles antes de inferir; comprueba la disponibilidad del reconocedor antes de iniciar el micrófono.</p></div></div><label class="check"><input type="checkbox" data-complete="8"> Las funciones de imagen y voz respetan sus permisos y límites.</label><div class="nav"><a class="back" href="#chat">← Anterior</a><a class="next" href="#test">Siguiente: pruebas →</a></div></section>
-      <section class="step" id="test" data-step="9"><div class="heading"><span class="number">9.</span><h2>Prueba la app</h2></div><ol><li>Comprueba Gemini Nano y las funciones en Inicio.</li><li>Descarga los componentes disponibles y observa el progreso.</li><li>Usa <b>Cargar ejemplo</b> en Resumen o escribe un artículo en inglés de más de 400 caracteres.</li><li>Envía un mensaje de texto en el chat y verifica que la respuesta llega por fragmentos.</li><li>Selecciona un paisaje en Descripción de imágenes y comprueba la respuesta especializada.</li><li>Adjunta una imagen en Chat, envíala sola o con una pregunta y prueba una pregunta posterior sobre ella.</li><li>Concede el permiso de micrófono, dicta una frase en español y detén la transcripción.</li></ol><pre><code>./gradlew testDebugUnitTest assembleDebug
-./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.sdkecuador.gemininano.ChatMultimodalDeviceTest</code></pre><table><thead><tr><th>Síntoma</th><th>Acción</th></tr></thead><tbody><tr><td>Dispositivo no compatible</td><td>Verifica AI Core, hardware y actualizaciones.</td></tr><tr><td>No inicia la generación</td><td>Completa la descarga y vuelve a consultar el estado.</td></tr><tr><td>Texto largo</td><td>Reduce texto o historial; usa <code>countTokens()</code>.</td></tr><tr><td>Chat de texto estático</td><td>Usa <code>generateContentStream()</code> y resultados parciales.</td></tr><tr><td>La prueba de imagen falla en segundo plano</td><td>Desbloquea el teléfono y mantén la app visible durante la inferencia.</td></tr><tr><td>No empieza el dictado</td><td>Concede <code>RECORD_AUDIO</code> y comprueba la disponibilidad de Speech Recognition Basic.</td></tr></tbody></table><label class="check"><input type="checkbox" data-complete="9"> Probé texto, imágenes y voz en un dispositivo compatible.</label><div class="nav"><a class="back" href="#features">← Anterior</a><a class="next" href="#finish">Siguiente: final →</a></div></section>
-      <section class="step final" id="finish" data-step="10"><div class="heading"><span class="number">10.</span><h2>¡Felicitaciones!</h2></div><p style="font-size:18px">Construiste una app Compose con tareas generativas locales de Gemini Nano, chat multimodal y dictado local mediante ML Kit.</p><p>Explora el código completo: <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/data/genai/client/MlKitGenAiClientFactory.kt">fábrica de clientes</a>, <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/prompt/data/ChatRepository.kt">repositorio de chat</a> y <a href="https://github.com/epanchanaf/gemininano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/prompt/ui/ChatViewModel.kt">ViewModel del chat</a>.</p><div class="callout tip"><div><b>Siguientes pasos</b><p>Explora salida estructurada, caché de prefijo para prompts largos, pruebas de interfaz y la disponibilidad del modo Advanced de voz.</p></div></div><label class="check"><input type="checkbox" data-complete="10"> Completé el codelab.</label><div class="nav"><a class="back" href="#test">← Anterior</a><a class="next" href="#intro">Volver al inicio ↑</a></div><p class="license">Contenido del taller creado por Edgardo Panchana. Experiencia inspirada en la estructura de un codelab, sin utilizar marcas ni recursos de Google Codelabs.</p></section>
+@RequiresApi(36)
+abstract class WorkshopTools : AppFunctionService() {
+    /** Consulta las capacidades que ofrece esta aplicación de demostración. */
+    @OptIn(ExperimentalAppFunctionsApi::class)
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
+    @AppFunctionAccessLevel(
+        level = AppFunctionMetadata.ACCESS_LEVEL_SELF,
+        isCompatEnforcementEnabled = true
+    )
+    suspend fun list_capabilities(): String =
+        "Prompt, flujos agénticos, embeddings, reconocimiento de voz, traducción de voz, " +
+            "texto a voz, descripción de imágenes, resumen, corrección y reescritura."
+}</code></pre></figure>
+        <h3>2. Conecta la herramienta a una sesión</h3>
+        <p>En Android 16 (API 36) o posterior se registra el identificador de la función. En Android 14 y 15 puedes conversar en un equipo compatible, pero el agente carece de esa herramienta. La sesión conserva el contexto en memoria y configura un máximo de cuatro turnos del agente por ejecución.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/agent/data/AgentRepository.kt">AgentRepository.kt</a></figcaption><pre data-language="kotlin"><code>private val runner = AgentRunner(
+    context,
+    Agent.builder()
+        .setName("Asistente del taller")
+        .setInstructions(
+            "Responde en español. Usa la herramienta list_capabilities cuando te pregunten " +
+                "qué capacidades tiene esta aplicación. No inventes acciones ni datos."
+        )
+        .apply {
+            if (Build.VERSION.SDK_INT &gt;= 36) {
+                addAppFunctionIds(WorkshopToolsService.FUNCTION_ID_LIST_CAPABILITIES)
+            }
+        }
+        .setMaxTurns(4)
+        .build()
+)
+private val session = runner.getOrCreateSession("workshop_agent")</code></pre></figure>
+        <p>Después de comprobar el modelo, <code>session.runAsync</code> entrega eventos. <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/agent/ui/AgentViewModel.kt">AgentViewModel.kt</a> agrega texto parcial y muestra el estado de las llamadas. Al liberar el ViewModel se cierran sesión, ejecutor y modelo.</p>
+        <div class="practice" id="lab-agent">
+          <h3>Práctica · Flujos agénticos</h3>
+          <ol><li>En Android 16 o posterior, coloca un punto de interrupción en el cuerpo de <code>list_capabilities()</code> y ejecuta con Debug.</li><li>En <b>Tu pregunta</b> escribe «¿Qué funciones tiene esta app?» y pulsa <b>Enviar</b>. Si se detiene el depurador, reanuda la ejecución.</li><li>Pregunta «¿Cuáles de ellas utilizan el micrófono?» y contrasta la respuesta con dictado y traducción.</li></ol>
+          <p><strong>Resultado esperado.</strong> En un equipo compatible puedes verificar la llamada por el depurador o el estado «Consultando…». Comprueba la lista frente a Inicio. En Android 14 y 15 registra únicamente la conversación sin herramienta.</p>
+          <details><summary>Si el resultado es distinto</summary><p>Una lista plausible por sí sola no demuestra una llamada. Revisa la API de Android, el registro del servicio y los eventos FunctionCall y FunctionResponse. Si el modelo no usa la herramienta, anótalo.</p></details>
+          <label class="check"><input type="checkbox" data-complete="lab-agent"> Verifiqué el resultado de Flujos agénticos.</label>
+        </div>
+      </section>
+      <section class="step" id="embeddings" data-title="Embeddings">
+        <div class="heading"><span class="number"></span><h2>Compara el significado de dos textos</h2></div>
+        <p>Un embedding representa un texto como un vector. El coseno mide la orientación relativa de dos vectores entre −1 y 1. Dos formulaciones cercanas suelen obtener un valor mayor que dos frases sin relación. El umbral depende del modelo y de la tarea.</p>
+        <h3>Prepara AICore Developer Preview</h3>
+        <ol><li>Verifica los <a href="https://developers.google.com/ml-kit/genai/embedding/android">requisitos para Embeddings</a>. Actualiza Android AICore desde Servicios del sistema y Private Compute Services en Google Play.</li>
+        <li>En el teléfono de pruebas activa las opciones de desarrollador tocando siete veces el número de compilación en Información del teléfono, si aún están desactivadas.</li>
+        <li>Busca <b>Ajustes de AICore</b> en las opciones de desarrollador y activa <b>Enable AICore Developer Preview</b>. Revisa las condiciones en AICore y acéptalas si estás de acuerdo. La <a href="https://developers.google.com/ml-kit/genai/aicore-dev-preview">guía de Google</a> explica cómo activar y desactivar la vista previa.</li></ol>
+        <p><code>EmbeddingGeneration.getEmbeddingModels()</code> enumera los modelos que el dispositivo ofrece. La app elige el primero, cierra los demás y descarga el seleccionado si corresponde. Una lista vacía impide iniciar la descarga.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/embeddings/data/EmbeddingsRepository.kt">EmbeddingsRepository.kt</a></figcaption><pre data-language="kotlin"><code>fun request(text: String) = EmbeddingRequest(
+    Content(listOf(TextPart(text.trim()))),
+    TaskConfig.SemanticSimilarity()
+)
+val a = model.generateEmbedding(request(first)).embedding.vector
+val b = model.generateEmbedding(request(second)).embedding.vector
+return SimilarityResult(cosineSimilarity(a, b), a.size, model.getModelSignature())</code></pre></figure>
+        <p>La tarea <code>SemanticSimilarity</code> se aplica a las dos entradas. La app muestra la dimensión y la firma del modelo, cierra el recurso en <code>finally</code> y conserva solo el resultado de la comparación en pantalla.</p>
+        <details><summary>Ejercicio de código sin modelo</summary>
+          <p>En <code>EmbeddingsSimilarityTest</code> añade una comprobación para el vector cero. Antes de ejecutar la prueba, revisa qué ocurre si el denominador del coseno vale cero.</p>
+          <pre data-language="kotlin"><code>assertEquals(0.0, cosineSimilarity(floatArrayOf(0f, 0f), floatArrayOf(1f, 2f)), 1e-9)</code></pre>
+          <p>Ejecuta <code>./gradlew :app:testDebugUnitTest --tests "*.EmbeddingsSimilarityTest"</code>. La prueba debe pasar porque esta implementación devuelve 0.0 cuando uno de los vectores tiene norma cero.</p>
+        </details>
+        <div class="practice" id="lab-embeddings">
+          <h3>Práctica · Embeddings</h3>
+          <ol><li>Pulsa <b>Usar ejemplo para el primer texto</b> y <b>Usar ejemplo para el segundo texto</b>. Compara el gato en el sofá con el felino en el sillón.</li><li>Pulsa <b>Comparar</b> y anota la similitud, las dimensiones y el modelo. Sustituye solo el segundo texto por «El tren sale mañana a las ocho» y vuelve a comparar.</li><li>Como control, pega el mismo texto en ambos campos y repite. Usa hasta 1 000 caracteres por campo.</li></ol>
+          <p><strong>Resultado esperado.</strong> Para dos vectores idénticos no nulos se espera un coseno cercano a 1. Compara los otros dos valores sin exigir una puntuación fija.</p>
+          <details><summary>Si el resultado es distinto</summary><p>Si no aparecen modelos, revisa la vista previa y las actualizaciones. Con el mismo modelo y entradas idénticas, verifica también el cálculo con EmbeddingsSimilarityTest.</p></details>
+          <label class="check"><input type="checkbox" data-complete="lab-embeddings"> Verifiqué el resultado de Embeddings.</label>
+        </div>
+      </section>
+      <section class="step" id="synthesis" data-title="Texto a voz">
+        <div class="heading"><span class="number"></span><h2>Reproduce texto en español e inglés</h2></div>
+        <p>En <b>Texto a voz</b> el usuario elige el idioma. El cliente toma la primera voz compatible. Actualiza Speech Recognition &amp; Synthesis de Google y revisa la <a href="https://developers.google.com/ml-kit/genai/text-to-speech/android">compatibilidad de síntesis</a> antes de empezar.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/text_to_speech/data/TextToSpeechRepository.kt">TextToSpeechRepository.kt</a></figcaption><pre data-language="kotlin"><code>private val synthesizer = SpeechSynthesis.getClient(
+    SpeechSynthesizerOptions.Builder(Locale.forLanguageTag("es-ES")).build()
+)
+
+// Dentro de speak(text, locale)
+require(text.isNotBlank() &amp;&amp; text.length &lt;= 1000) { "Escribe entre 1 y 1000 caracteres." }
+val voice = synthesizer.getSupportedVoices(locale).firstOrNull()
+    ?: error("No hay voces de ML Kit disponibles para ${locale.toLanguageTag()} en este dispositivo.")</code></pre></figure>
+        <p>Si la voz se puede descargar, el repositorio inicia la descarga y vuelve a comprobar su estado. Si ya se está descargando, espera hasta diez minutos. Cuando está lista, crea la petición de audio.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/text_to_speech/data/TextToSpeechRepository.kt">TextToSpeechRepository.kt</a></figcaption><pre data-language="kotlin"><code>val request = SpeechSynthesizerRequest(
+    input = SpeechSynthesizerRequest.Input.Text(text.trim(), voice),
+    audioAttributes = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .build(),
+    queueMode = SpeechSynthesizerRequest.QueueMode.QUEUE_ADD
+)</code></pre></figure>
+        <p><code>synthesize</code> emite eventos de reproducción. <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/text_to_speech/ui/TextToSpeechViewModel.kt">TextToSpeechViewModel.kt</a> detiene el sintetizador y cancela la tarea al pulsar Detener. Al salir de la pantalla libera también el cliente.</p>
+        <details><summary>Ejercicio de código sobre la cancelación</summary>
+          <p>Coloca un punto de interrupción en <code>TextToSpeechViewModel.stop()</code>. Durante la reproducción pulsa Detener. Avanza línea a línea y verifica que se detienen el sintetizador y la corrutina, y que <code>isSpeaking</code> vuelve a <code>false</code>.</p>
+        </details>
+        <div class="practice" id="lab-text_to_speech">
+          <h3>Práctica · Texto a voz</h3>
+          <ol><li>Selecciona <b>Español</b>. En <b>Texto para leer</b> escribe «El taller de Android empieza a las nueve. Trae tu teléfono y un cable USB». El límite es de 1 000 caracteres.</li><li>Pulsa <b>Escuchar</b>, espera la descarga inicial si se solicita y toca <b>Detener</b> mientras suena el audio.</li><li>Cambia a <b>Inglés</b>, escribe «The Android workshop starts at nine» y escucha la frase completa.</li></ol>
+          <p><strong>Resultado esperado.</strong> La primera reproducción se interrumpe. La segunda termina con el mensaje «Reproducción terminada» y usa la voz del idioma elegido.</p>
+          <details><summary>Si el resultado es distinto</summary><p>Comprueba la salida multimedia, la disponibilidad de voces para ese idioma y la conexión durante la descarga.</p></details>
+          <label class="check"><input type="checkbox" data-complete="lab-text_to_speech"> Verifiqué el resultado de Texto a voz.</label>
+        </div>
+      </section>
+      <section class="step" id="voice-deep" data-title="Traducción de voz">
+        <div class="heading"><span class="number"></span><h2>Traduce voz en ambos sentidos</h2></div>
+        <p>La app transforma audio del micrófono en <b>texto traducido</b>. Para esta práctica consulta los <a href="https://developers.google.com/ml-kit/genai/speech-translation/android">requisitos de traducción de voz</a>. Se necesita hardware compatible, la versión beta reciente de Speech Recognition &amp; Synthesis de Google y al menos 4 GB libres para descargar Gemini Nano V4.</p>
+        <h3>Del micrófono a la traducción</h3>
+        <p>Después de obtener <code>RECORD_AUDIO</code>, el repositorio comprueba y prepara el traductor. Configura <code>AudioRecord</code> en mono, a 16 kHz y con muestras PCM de 16 bits. Cada bloque de 3 200 bytes cubre hasta 100 ms de audio.</p>
+        <figure><figcaption><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/speech_translation/data/SpeechTranslationRepository.kt">SpeechTranslationRepository.kt</a></figcaption><pre data-language="kotlin"><code>val audio = flow {
+    val buffer = ByteArray(3_200)
+    while (currentCoroutineContext().isActive) {
+        val count = audioRecord.read(buffer, 0, buffer.size)
+        if (count &lt;= 0) break
+        emit(TranslationAudio(source, buffer.copyOf(count)))
+    }
+}
+val request = SpeechTranslatorRequest.Builder(audio).build()</code></pre></figure>
+        <p><a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/speech_translation/ui/SpeechTranslationViewModel.kt">SpeechTranslationViewModel.kt</a> distingue el idioma de cada respuesta y separa la transcripción de la traducción. Los bloques <code>finally</code> del repositorio liberan el grabador y cierran el traductor al terminar.</p>
+        <details><summary>Ejercicio de código sobre el tamaño del bloque</summary>
+          <p>En una copia local cambia <code>ByteArray(3_200)</code> a <code>ByteArray(1_600)</code>. Calcula cuánto audio contiene un bloque lleno y observa <code>count</code> al leer. Con 16 000 muestras por segundo y dos bytes por muestra, 1 600 bytes representan 50 ms. Una lectura parcial representa menos tiempo. Restaura el tamaño original al terminar.</p>
+        </details>
+        <div class="practice" id="lab-speech_translation">
+          <h3>Práctica · Traducción de voz</h3>
+          <ol><li>Detén cualquier dictado. Comprueba la dirección <b>en-US → es-ES</b>. Pulsa <b>Iniciar traducción</b> y concede el permiso de micrófono.</li><li>Cuando empiece a escuchar, di «The train leaves at eight». Espera la respuesta, pulsa <b>Detener</b> y compara <b>Texto escuchado</b> con <b>Traducción</b>.</li><li>Una vez finalizada la sesión, pulsa <b>Invertir idiomas</b>. Inicia otra captura, di «El tren sale a las ocho» y detén la sesión.</li></ol>
+          <p><strong>Resultado esperado.</strong> La traducción cambia de idioma al invertir la dirección y conserva la hora de salida. Comprueba el texto de origen cuando esté disponible.</p>
+          <details><summary>Si el resultado es distinto</summary><p>Si no inicia, revisa permisos, espacio, versión del servicio de voz y hardware. Si se invierten las frases, confirma el idioma de origen antes de grabar.</p></details>
+          <label class="check"><input type="checkbox" data-complete="lab-speech_translation"> Verifiqué el resultado de Traducción de voz.</label>
+        </div>
+        <h3>Cómo elegir la API</h3>
+        <table><thead><tr><th>Necesidad</th><th>Función</th><th>Salida</th></tr></thead><tbody>
+        <tr><td>Dictar en español</td><td>Reconocimiento de voz</td><td>Transcripción</td></tr>
+        <tr><td>Escuchar una frase escrita</td><td>Texto a voz</td><td>Audio</td></tr>
+        <tr><td>Comprender a alguien en otro idioma</td><td>Traducción de voz</td><td>Traducción escrita</td></tr>
+        </tbody></table>
+      </section>
+      <section class="step" id="test" data-title="Lista de prácticas">
+        <div class="heading"><span class="number"></span><h2>Verifica las diez funciones</h2></div>
+        <p>Abre <b>Información del dispositivo</b> desde Inicio y pulsa <b>Actualizar</b>. Anota las versiones de la app y de Android AI Core. Vuelve a cada ejercicio para contrastar el resultado en tu teléfono.</p>
+        <div class="score"><strong data-count aria-live="polite"></strong><progress max="10" value="0" aria-label="Prácticas verificadas"></progress></div>
+        <p>Marca solo los resultados que hayas observado. Las marcas se comparten con cada práctica y se guardan en este navegador si admite almacenamiento local. Si una función no está disponible, déjala pendiente y registra el mensaje para el diagnóstico.</p>
+        <ul class="checklist">
+        <li><label><input type="checkbox" data-complete="lab-summarization"> <strong>Resumen</strong></label>
+          <a href="#lab-summarization">Repasar práctica</a><p>Aparece un resumen en inglés con las ideas principales. La configuración pide tres viñetas.</p></li>
+        <li><label><input type="checkbox" data-complete="lab-prompt"> <strong>Prompt</strong></label>
+          <a href="#lab-prompt">Repasar práctica</a><p>El texto inicial puede llegar por fragmentos. Las respuestas con imagen aparecen completas y la segunda pregunta reutiliza la foto.</p></li>
+        <li><label><input type="checkbox" data-complete="lab-proofreading"> <strong>Corrección</strong></label>
+          <a href="#lab-proofreading">Repasar práctica</a><p>La tarjeta propone cambios. Al aceptarlos, el texto del campo coincide con la sugerencia elegida.</p></li>
+        <li><label><input type="checkbox" data-complete="lab-rewrite"> <strong>Reescritura</strong></label>
+          <a href="#lab-rewrite">Repasar práctica</a><p>Puedes distinguir el tono de las dos propuestas y comprobar si conservan el plazo. La versión aceptada sustituye la entrada.</p></li>
+        <li><label><input type="checkbox" data-complete="lab-image_description"> <strong>Descripción de imágenes</strong></label>
+          <a href="#lab-image_description">Repasar práctica</a><p>Aparece una descripción breve en inglés sin escribir una pregunta. Limpiar retira el resultado.</p></li>
+        <li><label><input type="checkbox" data-complete="lab-speech_recognition"> <strong>Reconocimiento de voz</strong></label>
+          <a href="#lab-speech_recognition">Repasar práctica</a><p>La frase se transcribe en español. Pueden aparecer resultados parciales y tiempos de inicio de las últimas doce palabras.</p></li>
+        <li><label><input type="checkbox" data-complete="lab-agent"> <strong>Flujos agénticos</strong></label>
+          <a href="#lab-agent">Repasar práctica</a><p>En un equipo compatible puedes verificar la llamada por el depurador o el estado «Consultando…». Comprueba la lista frente a Inicio. En Android 14 y 15 registra únicamente la conversación sin herramienta.</p></li>
+        <li><label><input type="checkbox" data-complete="lab-embeddings"> <strong>Embeddings</strong></label>
+          <a href="#lab-embeddings">Repasar práctica</a><p>Para dos vectores idénticos no nulos se espera un coseno cercano a 1. Compara los otros dos valores sin exigir una puntuación fija.</p></li>
+        <li><label><input type="checkbox" data-complete="lab-text_to_speech"> <strong>Texto a voz</strong></label>
+          <a href="#lab-text_to_speech">Repasar práctica</a><p>La primera reproducción se interrumpe. La segunda termina con el mensaje «Reproducción terminada» y usa la voz del idioma elegido.</p></li>
+        <li><label><input type="checkbox" data-complete="lab-speech_translation"> <strong>Traducción de voz</strong></label>
+          <a href="#lab-speech_translation">Repasar práctica</a><p>La traducción cambia de idioma al invertir la dirección y conserva la hora de salida. Comprueba el texto de origen cuando esté disponible.</p></li>
+        </ul>
+      </section>
+      <section class="step" id="quality-deep" data-title="Pruebas y diagnóstico">
+        <div class="heading"><span class="number"></span><h2>Ejecuta las pruebas y diagnostica errores</h2></div>
+        <h3>En el equipo de desarrollo</h3>
+        <p>Desde la raíz, compila y ejecuta las pruebas locales de <code>app/src/test</code>. No necesitas un teléfono para comprobar la lógica de la aplicación.</p>
+        <pre data-language="terminal"><code>./gradlew :app:testDebugUnitTest :app:assembleDebug</code></pre>
+        <p>Abre <code>app/build/reports/tests/testDebugUnitTest/index.html</code>. La referencia para 1.1 son 37 pruebas. Revisa los fallos antes de atribuir un problema al modelo.</p>
+        <ul><li><code>AiOperationsTest</code> y <code>AiInputLimitsTest</code> cubren estados, cancelación y límites de texto e imagen.</li>
+        <li><code>InjectedClientsTest</code> comprueba clientes sustituibles e historial. <code>RepositoryErrorsTest</code> cubre fallos de los repositorios.</li>
+        <li><code>EmbeddingsSimilarityTest</code> comprueba vectores paralelos, ortogonales y opuestos con resultados 1, 0 y −1.</li></ul>
+        <h3>En un teléfono compatible</h3>
+        <p>Activa la depuración USB, desbloquea el equipo y mantén la app visible. Primero comprueba en la app que Prompt y Descripción de imágenes estén disponibles. Ejecuta todas las pruebas instrumentadas o aísla una clase con el segundo comando.</p>
+        <pre data-language="terminal"><code>./gradlew :app:connectedDebugAndroidTest
+./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.sdkecuador.gemininano.ChatMultimodalDeviceTest</code></pre>
+        <p><code>ApplicationContextInstrumentedTest</code> verifica el paquete. <code>ImageDescriptionDeviceTest</code> pide una descripción de un paisaje generado. <code>ChatMultimodalDeviceTest</code> hace una pregunta con imagen. Estas pruebas dejan las funciones de voz y agente para la verificación manual.</p>
+        <table><thead><tr><th>Síntoma</th><th>Primera comprobación</th></tr></thead><tbody>
+        <tr><td>Descarga detenida</td><td>Revisa red y espacio. Vuelve a consultar el estado después de la descarga.</td></tr>
+        <tr><td>Prompt rechaza un texto corto</td><td>Revisa el historial, la imagen activa y el conteo real con <code>countTokens()</code>.</td></tr>
+        <tr><td>La prueba de imagen falla</td><td>Desbloquea el dispositivo y evita que la app pase a segundo plano.</td></tr>
+        <tr><td>No aparecen modelos de embeddings</td><td>Comprueba la vista previa de AICore y Private Compute Services.</td></tr>
+        <tr><td>Micrófono ocupado</td><td>Detén la captura anterior y comprueba el permiso de audio.</td></tr>
+        </tbody></table>
+        <p><b>Entrega del taller.</b> Para cada incidencia anota función, equipo, versión de Android, entrada de prueba, resultado esperado, resultado observado y acción que intentaste.</p>
+        <label class="check"><input type="checkbox" data-complete="quality-deep"> Distingo los resultados locales, instrumentados y manuales.</label>
+      </section>
+      <section class="step final" id="finish" data-title="Cierre">
+        <div class="heading"><span class="number"></span><h2>Cierre del taller 1.1</h2></div>
+        <p>Has recorrido las diez funciones de la app, desde la preparación del modelo hasta la verificación en el dispositivo. Puedes explicar cuándo usar Prompt, una tarea especializada, una herramienta local o un vector de similitud.</p>
+        <p><strong data-count></strong> · <a href="#test">Consultar mi lista de prácticas</a></p>
+        <h3>Reto final</h3>
+        <p>Describe una imagen en Prompt, lleva una frase de la respuesta a Reescritura y acórtalo. Pasa la versión breve a Texto a voz. Explica qué información se perdió, cómo cambió el resultado y qué harías si falta la voz en español.</p>
+        <p>Para repasar el recorrido de una petición, abre <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/data/genai/client/MlKitGenAiClientFactory.kt">MlKitGenAiClientFactory.kt</a>, <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/prompt/data/ChatRepository.kt">ChatRepository.kt</a> y <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/prompt/ui/ChatViewModel.kt">ChatViewModel.kt</a>. Revisa también <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/agent/tools/WorkshopTools.kt">WorkshopTools.kt</a> y <a href="https://github.com/epanchanaf/gemini_nano_workshop/blob/master/app/src/main/java/com/sdkecuador/gemininano/feature/embeddings/data/EmbeddingsRepository.kt">EmbeddingsRepository.kt</a>.</p>
+        <p class="license">Contenido del taller creado por Edgardo Panchana. Experiencia inspirada en el formato de codelabs, sin utilizar marcas ni recursos de Google Codelabs.</p>
+        <label class="check"><input type="checkbox" data-complete="finish"> Completé el recorrido del codelab.</label>
+      </section>
     </main>
   </div>
-  <script src="technical-guide.js"></script>
-  <script>
-    const steps = [...document.querySelectorAll('[data-step]')];
-    const links = [...document.querySelectorAll('.toc a')];
-    const progress = document.querySelector('#progress');
-    const checks = [...document.querySelectorAll('[data-complete]')];
-    const key = 'gemini-nano-codelab-completed';
-    const done = new Set(JSON.parse(localStorage.getItem(key) || '[]'));
-
-    function showStep(id, moveFocus = false) {
-      const step = document.getElementById(id) || steps[0];
-      steps.forEach(item => item.classList.toggle('visible', item === step));
-      links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${step.id}`));
-      progress.style.width = `${(Number(step.dataset.step) - 1) / (steps.length - 1) * 100}%`;
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      const heading = step.querySelector('h1, h2');
-      if (heading && moveFocus) {
-        heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
-      }
-    }
-
-    function navigate(id) {
-      if (window.location.hash === `#${id}`) showStep(id, true);
-      else window.location.hash = id;
-    }
-
-    checks.forEach(check => {
-      check.checked = done.has(check.dataset.complete);
-      check.addEventListener('change', () => {
-        check.checked ? done.add(check.dataset.complete) : done.delete(check.dataset.complete);
-        localStorage.setItem(key, JSON.stringify([...done]));
-      });
-    });
-
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', event => {
-        const id = link.getAttribute('href').slice(1);
-        if (!document.getElementById(id)?.matches('[data-step]')) return;
-        event.preventDefault();
-        navigate(id);
-      });
-    });
-
-    window.addEventListener('hashchange', () => showStep(window.location.hash.slice(1), true));
-    showStep(window.location.hash.slice(1));
-  </script>
+  <script src="technical-guide.js?v=1.1"></script>
 </body>
 </html>

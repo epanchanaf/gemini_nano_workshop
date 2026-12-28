@@ -1,94 +1,123 @@
 (() => {
-  const syntaxStyle = document.createElement('style');
-  syntaxStyle.textContent = '.token-keyword{color:#d2a8ff;font-weight:600}.token-type{color:#79c0ff}.token-string{color:#7ee787}.token-number,.token-literal{color:#ffa657}.token-comment{color:#a8b1bd;font-style:italic}.token-annotation{color:#ff9fcb}.token-command{color:#7ee787;font-weight:600}';
-  document.head.append(syntaxStyle);
-  const course = document.querySelector('.course');
-  const toc = document.querySelector('.toc');
-  const finish = document.querySelector('#finish');
-  document.querySelector('.toc-meta').textContent = '◷ 5 h 30 min · Nivel inicial → práctico';
-  document.querySelector('.title').textContent = 'Gemini Nano con ML Kit: guía técnica desde cero';
-  document.querySelector('.duration').textContent = 'Duración estimada: 5 horas y 30 minutos';
-  document.title = 'Gemini Nano con ML Kit | Codelab técnico';
+  const steps = [...document.querySelectorAll('.course > section')];
+  const index = document.querySelector('.toc ol');
+  const picker = document.querySelector('.mobile-index select');
+  const checks = [...document.querySelectorAll('[data-complete]')];
+  const labs = [...document.querySelectorAll('.practice')];
+  const storageKey = 'gemini-nano-codelab-v1.1';
+  const completed = new Set();
 
-  const clientsNav = document.querySelector('#clients .nav');
-  const initialClientCode = document.querySelector('#clients pre code');
-  initialClientCode.textContent = initialClientCode.textContent.replace('genai-prompt:1.0.0-beta4', 'genai-prompt:1.0.0-beta5');
-  clientsNav.insertAdjacentHTML('beforebegin', '<h3>Dependencias reales de esta versión</h3><p>El proyecto usa una API de ML Kit por capacidad. El siguiente bloque complementa el ejemplo inicial y refleja <code>app/build.gradle.kts</code> actual; cuando actualices versiones, cambia este listado y prueba cada API, porque varias son alpha o beta.</p><pre data-language="kotlin"><code>implementation(<span class="token-string">"com.google.mlkit:genai-prompt:1.0.0-beta5"</span>)<br>implementation(<span class="token-string">"com.google.mlkit:genai-summarization:1.0.0-beta1"</span>)<br>implementation(<span class="token-string">"com.google.mlkit:genai-image-description:1.0.0-beta1"</span>)<br>implementation(<span class="token-string">"com.google.mlkit:genai-rewriting:1.0.0-beta1"</span>)<br>implementation(<span class="token-string">"com.google.mlkit:genai-proofreading:1.0.0-beta1"</span>)<br>implementation(<span class="token-string">"com.google.mlkit:genai-speech-recognition:1.0.0-alpha2"</span>)<br>implementation(<span class="token-string">"com.google.mlkit:genai-text-to-speech:1.0.0-alpha1"</span>)<br>implementation(<span class="token-string">"com.google.mlkit:genai-speech-translation:1.0.0-alpha1"</span>)<br>implementation(<span class="token-string">"com.google.mlkit:genai-agent:1.0.0-alpha1"</span>)<br>implementation(<span class="token-string">"com.google.mlkit:genai-embedding:1.0.0-alpha1"</span>)<br>implementation(<span class="token-string">"androidx.appfunctions:appfunctions:1.0.0-alpha13"</span>)<br>ksp(<span class="token-string">"androidx.appfunctions:appfunctions-compiler:1.0.0-alpha13"</span>)</code></pre>');
+  // Los identificadores siguen siendo válidos aunque cambie el orden de las lecciones.
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved)) saved.forEach(id => completed.add(id));
+  } catch {
+    // Algunos navegadores restringen el almacenamiento al abrir un archivo local.
+  }
 
-  const featuresHeading = document.querySelector('#features h2');
-  featuresHeading.textContent = 'Implementa las capacidades restantes';
-  const featuresNav = document.querySelector('#features .nav');
-  featuresNav.insertAdjacentHTML('beforebegin', '<h3>Embeddings: comparar significado, no palabras</h3><p>La pantalla <b>Embeddings</b> genera un vector para cada texto usando <code>EmbeddingGeneration</code> y <code>TaskConfig.SemanticSimilarity()</code>. Después calcula la similitud coseno: cerca de 1 suele indicar significado parecido; cerca de 0, poca relación. La app muestra el puntaje, dimensión del vector y firma del modelo, pero no persiste los vectores.</p><pre data-language="kotlin"><code><span class="token-keyword">val</span> models = <span class="token-type">EmbeddingGeneration</span>.getEmbeddingModels()<br><span class="token-keyword">val</span> model = models.firstOrNull() ?: error(<span class="token-string">"No hay modelos disponibles"</span>)<br><span class="token-keyword">val</span> request = <span class="token-type">EmbeddingRequest</span>(<br>    <span class="token-type">Content</span>(listOf(<span class="token-type">TextPart</span>(text.trim()))),<br>    <span class="token-type">TaskConfig</span>.SemanticSimilarity()<br>)<br><span class="token-keyword">val</span> vector = model.generateEmbedding(request).embedding.vector</code></pre><p>Esta API exige que el dispositivo/cuenta tenga acceso a AICore Developer Preview. Si la lista de modelos está vacía, el código informa el requisito en vez de fingir que la función puede descargar algo inexistente.</p><h3>App Functions: herramienta local para el agente</h3><p>La pantalla <b>Flujos agénticos</b> usa <code>AgentRunner</code> y una sesión en memoria. En Android 16/API 36 o superior, registra la herramienta local <code>list_capabilities</code>. La herramienta está declarada en <code>feature/agent/tools/WorkshopTools.kt</code>, expuesta en el manifiesto como servicio y limitada al nivel de acceso <code>SELF</code>.</p><pre data-language="kotlin"><code><span class="token-annotation">@AppFunctionDeclaration</span>(isDescribedByKDoc = <span class="token-literal">true</span>)<br><span class="token-annotation">@AppFunctionAccessLevel</span>(<br>    level = <span class="token-type">AppFunctionMetadata</span>.ACCESS_LEVEL_SELF,<br>    isCompatEnforcementEnabled = <span class="token-literal">true</span><br>)<br><span class="token-keyword">suspend fun</span> list_capabilities(): <span class="token-type">String</span> = <span class="token-string">"Prompt, agente, embeddings, voz, ..."</span></code></pre><p>El agente recibe instrucciones explícitas: responder en español, usar esta herramienta solo cuando se pregunte por las funciones de la app y no inventar acciones/datos. En Android 14 y 15 sigue conversando, pero no registra la App Function; es una degradación controlada.</p><h3>Texto a voz y traducción de voz</h3><p><b>Texto a voz</b> obtiene una voz para español o inglés, descarga la voz si es necesario y sintetiza hasta 1 000 caracteres. <b>Traducción de voz</b> captura PCM mono, 16 kHz y 16 bits con <code>AudioRecord</code>, lo envía como <code>TranslationAudio</code> y muestra texto traducido en vivo. Ambas capacidades se cierran y liberan recursos al terminar.</p>');
+  function renderProgress() {
+    checks.forEach(box => { box.checked = completed.has(box.dataset.complete); });
+    const count = labs.filter(lab => completed.has(lab.id)).length;
+    document.querySelectorAll('[data-count]').forEach(label => {
+      label.textContent = count + ' de ' + labs.length + ' prácticas verificadas';
+    });
+    const meter = document.querySelector('.score progress');
+    meter.max = labs.length;
+    meter.value = count;
+  }
 
-  const lessons = [
-    {
-      id: 'foundation', title: 'Conecta la configuración con Android',
-      html: '<p>Antes de una pantalla hay configuración. <code>app/build.gradle.kts</code> define el módulo instalable; <code>gradle/libs.versions.toml</code> concentra versiones de Kotlin, Compose, Hilt y Coroutines. El módulo declara las dependencias GenAI de ML Kit que cada función utiliza.</p>' +
-        '<pre data-language="kotlin"><code><span class="token-keyword">android</span> {<br>    namespace = <span class="token-string">"com.sdkecuador.gemininano"</span><br>    defaultConfig { minSdk = <span class="token-number">34</span>; targetSdk = <span class="token-number">36</span> }<br>}<br>dependencies {<br>    implementation(<span class="token-string">"com.google.mlkit:genai-prompt:1.0.0-beta5"</span>)<br>    implementation(<span class="token-string">"com.google.mlkit:genai-speech-recognition:1.0.0-alpha2"</span>)<br>}</code></pre>' +
-        '<p><code>compileSdk</code> es la API disponible al compilar; <code>minSdk</code>, el Android mínimo instalable; <code>targetSdk</code>, las reglas modernas que la app atiende. Ninguno garantiza Gemini Nano: la disponibilidad depende de dispositivo y AI Core.</p>' +
-        '<p><code>AndroidManifest.xml</code> declara <code>INTERNET</code>, <code>RECORD_AUDIO</code>, la Activity, Application y el servicio de App Functions. Declarar micrófono no concede el permiso: la pantalla lo pide en tiempo de ejecución.</p>' +
-        '<ol><li>Configura JDK 17 en Gradle.</li><li>Instala Android SDK Platform 37.1.</li><li>Sincroniza y conecta un teléfono físico compatible.</li><li>Abre Información del dispositivo antes de probar IA.</li></ol>'
-    },
-    {
-      id: 'state-deep', title: 'Profundiza en Compose, MVVM y Flow',
-      html: '<p><code>MainActivity</code> inicia <code>AppTheme { AppNavigation() }</code> con <code>setContent</code>. Las funciones <code>@Composable</code> describen la UI; cuando cambia el estado observado, Compose recompone lo necesario. Una pantalla no descarga modelos ni llama al SDK: envía eventos al ViewModel.</p>' +
-        '<div class="flow">Persona toca “Resumir”<br>↓<br>Screen llama viewModel.summarize()<br>↓<br>ViewModel recopila Flow y publica StateFlow<br>↓<br>collectAsStateWithLifecycle observa el estado<br>↓<br>Compose muestra progreso, resultado o error</div>' +
-        '<pre data-language="kotlin"><code><span class="token-keyword">private val</span> _state = <span class="token-type">MutableStateFlow</span>(<span class="token-type">SummarizationState</span>())<br><span class="token-keyword">val</span> state: <span class="token-type">StateFlow</span>&lt;<span class="token-type">SummarizationState</span>&gt; = _state.asStateFlow()<br><br><span class="token-keyword">fun</span> summarize() = viewModelScope.launch(<span class="token-type">Dispatchers</span>.IO) {<br>    repository.summarizeText(state.value.input.trim()).collect(::handleOperation)<br>}</code></pre>' +
-        '<p><code>UiState</code> reúne todos los datos visibles; <code>MutableStateFlow</code> es privado y la UI observa <code>StateFlow</code>. Una función <code>suspend</code> devuelve una vez; <code>Flow</code> emite muchos eventos, ideal para descarga y streaming.</p>' +
-        '<p><code>Feature</code> centraliza ruta, título e icono. <code>NavHost</code> de <code>AppNavigation.kt</code> relaciona cada ruta con una Screen. Ejercicio: cambia un subtítulo en <code>Feature.kt</code>, ejecuta y deshaz el cambio.</p>'
-    },
-    {
-      id: 'lifecycle-deep', title: 'Inyecta clientes y modela el ciclo de IA',
-      html: '<p>Los repositorios piden <code>GenAiClientFactory</code>, una interfaz; Hilt entrega <code>MlKitGenAiClientFactory</code>. Las pruebas pueden usar una fábrica falsa sin inicializar AI Core.</p>' +
-        '<pre data-language="kotlin"><code><span class="token-annotation">@Module</span><br><span class="token-annotation">@InstallIn</span>(<span class="token-type">SingletonComponent</span>::<span class="token-keyword">class</span>)<br><span class="token-keyword">abstract class</span> <span class="token-type">GenAiModule</span> {<br>  <span class="token-annotation">@Binds</span> <span class="token-keyword">abstract fun</span> bindGenAiClientFactory(factory: <span class="token-type">MlKitGenAiClientFactory</span>): <span class="token-type">GenAiClientFactory</span><br>}</code></pre>' +
-        '<p><code>MyApplication</code> usa <code>@HiltAndroidApp</code>; <code>MainActivity</code>, <code>@AndroidEntryPoint</code>. Los repositorios son <code>@ViewModelScoped</code>. Quien crea un cliente ML Kit lo cierra: el ViewModel cancela trabajo y llama <code>repository.close()</code> desde <code>onCleared()</code>.</p>' +
-        '<p><code>aiOperation</code> unifica validar → preparar → descargar → generar → éxito/error. Después de una descarga consulta estado otra vez: <code>DOWNLOADABLE</code> no equivale a <code>AVAILABLE</code>.</p>' +
-        '<pre data-language="kotlin"><code><span class="token-keyword">when</span> (statusProvider()) {<br>  <span class="token-type">AiCoreFeatureStatus</span>.DOWNLOADABLE -&gt; { download(); requireAvailable(statusProvider()) }<br>  <span class="token-keyword">else</span> -&gt; requireAvailable(status)<br>}</code></pre>' +
-        '<p><code>AiOperationState</code> comunica <code>Preparing</code>, <code>Downloading</code>, <code>Generating(partialResult)</code>, <code>Success</code> o <code>Failure</code>. <code>AiException</code> clasifica entrada, disponibilidad, descarga, generación y resultado vacío sin exponer diagnósticos internos a la UI.</p>'
-    },
-    {
-      id: 'advanced-deep', title: 'Entiende embeddings y flujos agénticos',
-      html: '<h3>Embeddings</h3><p>Un embedding es un vector numérico que representa significado; no es texto generado. <code>EmbeddingsRepository</code> prepara un modelo, genera dos vectores con <code>TaskConfig.SemanticSimilarity()</code> y calcula similitud coseno.</p>' +
-        '<pre data-language="kotlin"><code><span class="token-keyword">return</span> <span class="token-type">SimilarityResult</span>(<br>    cosineSimilarity(a, b), a.size, model.getModelSignature()<br>)</code></pre>' +
-        '<p>El coseno queda entre −1 y 1. Cerca de 1 suele indicar significado parecido; cerca de 0, poca relación. Calibra umbrales con datos de tu problema; no existe una cifra universal. La API necesita AICore Developer Preview según el README.</p>' +
-        '<h3>Agente</h3><p><code>AgentRunner</code> mantiene una sesión en memoria y permite un ciclo de varios turnos. Las instrucciones del proyecto exigen responder en español, no inventar datos y usar <code>list_capabilities</code> solo para conocer capacidades.</p>' +
-        '<pre data-language="kotlin"><code><span class="token-keyword">if</span> (<span class="token-type">Build</span>.VERSION.SDK_INT &gt;= <span class="token-number">36</span>) {<br>  addAppFunctionIds(<span class="token-type">WorkshopToolsService</span>.FUNCTION_ID_LIST_CAPABILITIES)<br>}</code></pre>' +
-        '<p><code>WorkshopTools.list_capabilities()</code> es una App Function de solo lectura con acceso <code>SELF</code>. Limitar herramientas es una decisión de seguridad: un agente no debe escribir, borrar ni enviar contenido por defecto. En Android 14/15 puede conversar sin esa herramienta.</p>'
-    },
-    {
-      id: 'voice-deep', title: 'Implementa las tres APIs de voz',
-      html: '<table><thead><tr><th>Función</th><th>Entrada y salida</th><th>Clave</th></tr></thead><tbody><tr><td>Reconocimiento</td><td>Micrófono → texto parcial/final</td><td><code>SpeechRecognizer</code>, <code>es-ES</code>, <code>MODE_BASIC</code>; Basic no usa Gemini Nano.</td></tr><tr><td>Texto a voz</td><td>Texto + locale → audio</td><td>Busca/descarga voz y sintetiza localmente.</td></tr><tr><td>Traducción</td><td>PCM → texto traducido</td><td>PCM 16-bit, 16 kHz, mono y hardware compatible.</td></tr></tbody></table>' +
-        '<pre data-language="kotlin"><code><span class="token-keyword">val</span> audioRecord = <span class="token-type">AudioRecord</span>.Builder()<br>  .setAudioSource(<span class="token-type">MediaRecorder</span>.AudioSource.VOICE_RECOGNITION)<br>  .setAudioFormat(<span class="token-type">AudioFormat</span>.Builder()<br>    .setSampleRate(<span class="token-number">16_000</span>)<br>    .setEncoding(<span class="token-type">AudioFormat</span>.ENCODING_PCM_16BIT)<br>    .setChannelMask(<span class="token-type">AudioFormat</span>.CHANNEL_IN_MONO).build())<br>  .build()</code></pre>' +
-        '<p>Reconocimiento verifica estado y usa <code>AudioSource.fromMic()</code>. Texto a voz limita a 1 000 caracteres y expone <code>stop()</code>. Traducción lee bloques de AudioRecord, crea <code>TranslationAudio</code> y recopila respuestas. Sus bloques <code>finally</code> detienen/liberan grabador y traductor incluso si falla la sesión.</p>' +
-        '<div class="callout warning"><div><b>Permiso y cierre.</b><p>Pide <code>RECORD_AUDIO</code> justo al iniciar una acción y explica el propósito. Detén y libera cada sesión para no bloquear a otra pantalla o aplicación.</p></div></div>'
-    },
-    {
-      id: 'quality-deep', title: 'Prueba, observa y diagnostica',
-      html: '<p>Las pruebas unitarias de <code>app/src/test</code> deben ser rápidas y no usan AI Core. Las instrumentadas de <code>app/src/androidTest</code> se ejecutan en Android y pueden usar Activity, Bitmap y modelo real.</p>' +
-        '<pre data-language="terminal"><code><span class="token-command">./gradlew</span> testDebugUnitTest assembleDebug<br><span class="token-command">./gradlew</span> connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.sdkecuador.gemininano.ChatMultimodalDeviceTest</code></pre>' +
-        '<ul><li><code>AiOperationsTest</code>: secuencia de estados, validación, errores y cancelación.</li><li><code>AiInputLimitsTest</code>: tokens e imagen.</li><li><code>InjectedClientsTest</code>: historial y clientes sustituibles.</li><li><code>EmbeddingsSimilarityTest</code>: cosenos 1, 0 y −1.</li><li><code>ImageDescriptionDeviceTest</code>: paisaje 512×512 y descripción no vacía.</li></ul>' +
-        '<table><thead><tr><th>Síntoma</th><th>Acción inicial</th></tr></thead><tbody><tr><td>No disponible</td><td>Revisa AI Core, compatibilidad y actualización del sistema.</td></tr><tr><td>Descarga detenida</td><td>Mantén red, libera espacio y consulta estado después.</td></tr><tr><td>Chat grande</td><td>Reduce historial; usa conteo exacto de tokens.</td></tr><tr><td>Micrófono no inicia</td><td>Revisa permiso y detén sesión anterior.</td></tr><tr><td>Prueba de modelo falla</td><td>Prepara antes y mantén la app visible con teléfono desbloqueado.</td></tr></tbody></table>' +
-        '<p>Antes de cambiar código, confirma compilación, destino, permiso, disponibilidad, tamaño de entrada y descarga. La pantalla Información del dispositivo es el primer punto de observación.</p>'
+  checks.forEach(box => box.addEventListener('change', () => {
+    const id = box.dataset.complete;
+    if (box.checked) completed.add(id);
+    else completed.delete(id);
+    renderProgress();
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...completed]));
+    } catch {
+      // La lista sigue funcionando durante la sesión.
     }
-  ];
+  }));
+  renderProgress();
 
-  finish.dataset.step = String(10 + lessons.length);
-  finish.querySelector('.number').textContent = String(10 + lessons.length) + '.';
-  finish.querySelector('h2').textContent = '¡Terminaste el recorrido técnico!';
-  finish.querySelector('.back').href = '#quality-deep';
-  finish.querySelector('[data-complete]').dataset.complete = String(10 + lessons.length);
-  document.querySelector('#test .next').href = '#foundation';
-  lessons.forEach((lesson, index) => {
-    const number = 10 + index;
-    const previous = index === 0 ? 'test' : lessons[index - 1].id;
-    const next = index === lessons.length - 1 ? 'finish' : lessons[index + 1].id;
-    const section = document.createElement('section');
-    section.className = 'step';
-    section.id = lesson.id;
-    section.dataset.step = String(number);
-    section.innerHTML = '<div class="heading"><span class="number">' + number + '.</span><h2>' + lesson.title + '</h2></div>' + lesson.html + '<label class="check"><input type="checkbox" data-complete="' + number + '"> Completé esta lección.</label><div class="nav"><a class="back" href="#' + previous + '">← Anterior</a><a class="next" href="#' + next + '">Siguiente →</a></div>';
-    course.insertBefore(section, finish);
+  function linkTo(step, label, className) {
+    const link = document.createElement('a');
+    link.href = '#' + step.id;
+    link.textContent = label;
+    link.className = className;
+    return link;
+  }
+
+  // El índice, los números y ambos botones derivan del mismo orden del HTML.
+  const links = steps.map((step, i) => {
+    const number = i + 1;
+    const title = number + '. ' + step.dataset.title;
+    const entry = linkTo(step, title, 'lesson');
+    const item = document.createElement('li');
+    item.append(entry);
+    index.append(item);
+    picker.add(new Option(title, step.id));
+    step.dataset.step = number;
+    if (i > 0) {
+      step.querySelector('.number').textContent = number + '.';
+      const nav = document.createElement('nav');
+      nav.className = 'nav';
+      nav.setAttribute('aria-label', 'Navegación entre pasos');
+      const next = steps[i + 1];
+      nav.append(linkTo(steps[i - 1], '← Anterior', 'back'),
+        next ? linkTo(next, 'Siguiente · ' + next.dataset.title + ' →', 'next')
+             : linkTo(steps[0], 'Volver al inicio ↑', 'next'));
+      step.append(nav);
+    }
+    return entry;
   });
-  const links = [['intro','1. Introducción'],['setup','2. Configura el proyecto'],['architecture','3. Arquitectura'],['clients','4. ML Kit GenAI'],['availability','5. Modelo y descarga'],['summary','6. Resumen'],['chat','7. Chat multimodal'],['features','8. Más capacidades'],['test','9. Pruebas'], ...lessons.map((lesson,index) => [lesson.id, String(10 + index) + '. ' + lesson.title]), ['finish', String(10 + lessons.length) + '. Cierre']];
-  toc.querySelector('ol').innerHTML = links.map((item,index) => '<li><a' + (index === 0 ? ' class="active"' : '') + ' href="#' + item[0] + '">' + item[1] + '</a></li>').join('');
+
+  function showStep() {
+    const target = document.getElementById(location.hash.slice(1));
+    const step = target?.closest('.course > section') || steps[0];
+    const i = steps.indexOf(step);
+    steps.forEach(section => { section.hidden = section !== step; });
+    links.forEach((link, n) => {
+      link.classList.toggle('active', i === n);
+      if (i === n) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+    picker.value = step.id;
+    document.querySelector('#progress').style.width = (100 * i / (steps.length - 1)) + '%';
+    const heading = target?.matches('.practice') ? target.querySelector('h3') : step.querySelector('h1, h2');
+    if (location.hash) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    if (target?.matches('.practice')) target.scrollIntoView({ block: 'start' });
+    else window.scrollTo(0, 0);
+    if (index.offsetHeight) {
+      const sidebar = index.parentElement;
+      const current = links[i];
+      if (current.offsetTop < sidebar.scrollTop ||
+          current.offsetTop + current.offsetHeight > sidebar.scrollTop + sidebar.clientHeight) {
+        sidebar.scrollTop = current.offsetTop - sidebar.clientHeight / 2;
+      }
+    }
+  }
+
+  picker.addEventListener('change', () => { location.hash = picker.value; });
+  window.addEventListener('hashchange', showStep);
+
+  // Resalta solo el texto del ejemplo sin interpretar Kotlin como HTML.
+  const token = /(?<comment>\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(?<string>"(?:\\.|[^"\\])*")|(?<annotation>@\w+)|(?<keyword>\b(?:abstract|as|class|data|else|false|fun|if|in|interface|internal|is|null|object|override|private|return|suspend|throw|true|try|val|var|when|while|catch|finally)\b)|(?<type>\b[A-Z]\w*)|(?<number>\b\d[\d_]*\b)/g;
+  for (const block of document.querySelectorAll('pre[data-language="kotlin"] code')) {
+    const source = block.textContent;
+    const fragment = document.createDocumentFragment();
+    let start = 0;
+    for (const match of source.matchAll(token)) {
+      const span = document.createElement('span');
+      span.className = Object.keys(match.groups).find(key => match.groups[key] !== undefined);
+      span.textContent = match[0];
+      fragment.append(source.slice(start, match.index), span);
+      start = match.index + match[0].length;
+    }
+    fragment.append(source.slice(start));
+    block.replaceChildren(fragment);
+  }
+  showStep();
 })();
