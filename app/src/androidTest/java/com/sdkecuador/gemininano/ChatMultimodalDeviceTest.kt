@@ -8,7 +8,7 @@ import android.graphics.Paint
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.sdkecuador.gemininano.data.genai.client.MlKitGenAiClientFactory
-import com.sdkecuador.gemininano.data.genai.repository.ChatRepository
+import com.sdkecuador.gemininano.feature.prompt.data.ChatRepository
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue

@@ -1,5 +1,7 @@
 package com.sdkecuador.gemininano.data.genai.repository
 
+import com.sdkecuador.gemininano.feature.image_description.data.ImageDescriptionRepository
+import com.sdkecuador.gemininano.feature.prompt.data.ChatRepository
 import com.google.mlkit.genai.common.DownloadStatus
 import com.google.mlkit.genai.common.FeatureStatus
 import com.google.mlkit.genai.common.GenAiException

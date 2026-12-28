@@ -4,14 +4,18 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.sdkecuador.gemininano.ui.home.HomeScreen
-import com.sdkecuador.gemininano.ui.home.chat.ChatScreen
-import com.sdkecuador.gemininano.ui.home.imagedesc.ImageDescScreen
-import com.sdkecuador.gemininano.ui.home.proofread.ProofReadingScreen
-import com.sdkecuador.gemininano.ui.home.rewrite.RewriteScreen
-import com.sdkecuador.gemininano.ui.home.summarization.SummarizationScreen
-import com.sdkecuador.gemininano.ui.home.speech.SpeechRecognitionScreen
-import com.sdkecuador.gemininano.ui.home.journal.JournalScreen
+import com.sdkecuador.gemininano.feature.home.ui.HomeScreen
+import com.sdkecuador.gemininano.feature.prompt.ui.ChatScreen
+import com.sdkecuador.gemininano.feature.image_description.ui.ImageDescScreen
+import com.sdkecuador.gemininano.feature.proofreading.ui.ProofReadingScreen
+import com.sdkecuador.gemininano.feature.rewriting.ui.RewriteScreen
+import com.sdkecuador.gemininano.feature.summarization.ui.SummarizationScreen
+import com.sdkecuador.gemininano.feature.speech_recognition.ui.SpeechRecognitionScreen
+import com.sdkecuador.gemininano.feature.text_to_speech.ui.TextToSpeechScreen
+import com.sdkecuador.gemininano.feature.speech_translation.ui.SpeechTranslationScreen
+import com.sdkecuador.gemininano.feature.agent.ui.AgentScreen
+import com.sdkecuador.gemininano.feature.embeddings.ui.EmbeddingsScreen
+import com.sdkecuador.gemininano.feature.info.ui.DeviceInfoScreen
 
 @Composable
 fun AppNavigation() {
@@ -19,8 +23,13 @@ fun AppNavigation() {
 
     NavHost(navController = navController, startDestination = "home") {
         composable("home") {
-            HomeScreen(onNavigate = { feature -> navController.navigate(feature.route) })
+            HomeScreen(
+                onNavigate = { feature -> navController.navigate(feature.route) },
+                onOpenInfo = { navController.navigate("info") }
+            )
         }
+
+        composable("info") { DeviceInfoScreen(onBack = { navController.navigateUp() }) }
 
         composable(Feature.Summarization.route) {
             SummarizationScreen(onBack = { navController.navigateUp() })
@@ -38,16 +47,29 @@ fun AppNavigation() {
             ImageDescScreen(onBack = { navController.navigateUp() })
         }
 
-        composable(Feature.Chat.route) {
+        composable(Feature.Prompt.route) {
             ChatScreen(onBack = { navController.navigateUp() })
+        }
+
+        composable(Feature.Agent.route) {
+            AgentScreen(onBack = { navController.navigateUp() })
+        }
+
+        composable(Feature.Embeddings.route) {
+            EmbeddingsScreen(onBack = { navController.navigateUp() })
         }
 
         composable(Feature.SpeechRecognition.route) {
             SpeechRecognitionScreen(onBack = { navController.navigateUp() })
         }
 
-        composable(Feature.Journal.route) {
-            JournalScreen(onBack = { navController.navigateUp() })
+        composable(Feature.TextToSpeech.route) {
+            TextToSpeechScreen(onBack = { navController.navigateUp() })
         }
+
+        composable(Feature.SpeechTranslation.route) {
+            SpeechTranslationScreen(onBack = { navController.navigateUp() })
+        }
+
     }
 }

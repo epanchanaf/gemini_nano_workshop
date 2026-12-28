@@ -19,8 +19,8 @@ android {
         applicationId = "com.sdkecuador.gemininano"
         minSdk = 34
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -69,15 +69,6 @@ dependencies {
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     ksp(libs.hilt.compiler)
 
-    // Diario local y superficies A2UI nativas de Android.
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
-    implementation(libs.androidx.a2ui.compose.runtime)
-    implementation(libs.androidx.a2ui.compose.ui)
-    implementation(libs.androidx.material3.a2ui)
-    ksp("com.google.mlkit:genai-schema-compiler:1.0.0-alpha1")
-
     // Coroutines
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
@@ -97,8 +88,15 @@ dependencies {
     //noinspection UseTomlInstead
     implementation("com.google.mlkit:genai-proofreading:1.0.0-beta1")
     //noinspection UseTomlInstead
-    implementation("com.google.mlkit:genai-prompt:1.0.0-beta4")
+    implementation("com.google.mlkit:genai-prompt:1.0.0-beta5")
     // Speech-to-text local, powered by ML Kit GenAI / AICore.
-    implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha1")
+    implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha2")
+    implementation("com.google.mlkit:genai-text-to-speech:1.0.0-alpha1")
+    implementation("com.google.mlkit:common:18.10.0")
+    implementation("com.google.mlkit:genai-speech-translation:1.0.0-alpha1")
+    implementation("com.google.mlkit:genai-agent:1.0.0-alpha1")
+    implementation("com.google.mlkit:genai-embedding:1.0.0-alpha1")
+    implementation("androidx.appfunctions:appfunctions:1.0.0-alpha13")
+    ksp("androidx.appfunctions:appfunctions-compiler:1.0.0-alpha13")
     //noinspection UseTomlInstead
 }

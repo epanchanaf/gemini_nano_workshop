@@ -37,25 +37,46 @@ sealed class Feature(
         R.drawable.ic_image
     )
 
-    object Chat : Feature(
-        "chat",
-        "Chat",
+    object Prompt : Feature(
+        "prompt",
+        "Prompt",
         "Genera contenido de texto con instrucciones",
         R.drawable.ic_ai
+    )
+
+    object Agent : Feature(
+        "agent",
+        "Flujos agénticos",
+        "Consulta y ejecuta herramientas locales con Gemini Nano",
+        R.drawable.ic_agent
+    )
+
+    object Embeddings : Feature(
+        "embeddings",
+        "Embeddings",
+        "Compara textos según su significado",
+        R.drawable.ic_embeddings
     )
 
     object SpeechRecognition : Feature(
         "speech_recognition",
         "Reconocimiento de voz",
         "Transcribe tu voz a texto de forma local",
-        R.drawable.ic_mic
+        R.drawable.ic_speech_recognition
     )
 
-    object Journal : Feature(
-        "journal",
-        "Diario por voz",
-        "Guarda vivencias y cambia colores con Gemini Nano",
-        R.drawable.ic_mic
+    object TextToSpeech : Feature(
+        "text_to_speech",
+        "Texto a voz",
+        "Escucha voces generadas en el dispositivo",
+        R.drawable.ic_text_to_speech
+    )
+
+    object SpeechTranslation : Feature(
+        "speech_translation",
+        "Traducción de voz",
+        "Traduce entre inglés y español en vivo",
+        R.drawable.ic_speech_translation
     )
 
     companion object {
@@ -65,9 +86,12 @@ sealed class Feature(
                 Proofreading,
                 Rewrite,
                 ImageDescription,
-                Chat,
+                Prompt,
+                Agent,
+                Embeddings,
                 SpeechRecognition,
-                Journal
+                TextToSpeech,
+                SpeechTranslation
             )
     }
 }

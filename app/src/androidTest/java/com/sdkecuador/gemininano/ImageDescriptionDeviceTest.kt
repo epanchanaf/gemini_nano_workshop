@@ -9,7 +9,7 @@ import android.graphics.Paint
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.sdkecuador.gemininano.data.genai.client.MlKitGenAiClientFactory
-import com.sdkecuador.gemininano.data.genai.repository.ImageDescriptionRepository
+import com.sdkecuador.gemininano.feature.image_description.data.ImageDescriptionRepository
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
 import org.junit.Test
